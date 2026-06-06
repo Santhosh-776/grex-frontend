@@ -1,0 +1,31 @@
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import { User, Team } from "@/types";
+
+interface WorkspaceState {
+  currentUser: User | null;
+  activeTeamId: string | null;
+  sidebarOpen: boolean;
+  
+  // Actions
+  setCurrentUser: (user: User | null) => void;
+  setActiveTeamId: (id: string | null) => void;
+  toggleSidebar: () => void;
+}
+
+export const useWorkspaceStore = create<WorkspaceState>()(
+  persist(
+    (set) => ({
+      currentUser: null,
+      activeTeamId: null,
+      sidebarOpen: true,
+
+      setCurrentUser: (user) => set({ currentUser: user }),
+      setActiveTeamId: (id) => set({ activeTeamId: id }),
+      toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
+    }),
+    {
+      name: "workspace-storage", // stores in localStorage
+    }
+  )
+);

@@ -1,6 +1,23 @@
 "use client";
 
+import { useDashboardStats } from "@/hooks/use-dashboard";
+import Link from "next/link";
+
 export function DashboardOverview() {
+  const { data: stats, isLoading, isError } = useDashboardStats();
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  if (isError || !stats) {
+    return <div className="text-error">Failed to load dashboard statistics.</div>;
+  }
+
   return (
     <>
       {/* Welcome & Quick Actions Header */}
@@ -14,13 +31,16 @@ export function DashboardOverview() {
           </p>
         </div>
         <div className="flex items-center gap-sm">
-          <button className="bg-surface-container-lowest text-secondary font-label-md text-label-md px-4 py-2 rounded-lg border border-outline-variant shadow-level-1 hover:bg-surface-container-low transition-colors flex items-center gap-2">
+          <Link href="/teams" className="bg-surface-container-lowest text-secondary font-label-md text-label-md px-4 py-2 rounded-lg border border-outline-variant shadow-level-1 hover:bg-surface-container-low transition-colors flex items-center gap-2">
             <span className="material-symbols-outlined text-[18px]">
               group_add
             </span>
             New Team
-          </button>
-          <button className="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg shadow-level-2 hover:bg-tertiary transition-colors flex items-center gap-2">
+          </Link>
+          <button 
+            onClick={() => alert("New Task feature coming soon!")}
+            className="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg shadow-level-2 hover:bg-tertiary transition-colors flex items-center gap-2"
+          >
             <span className="material-symbols-outlined text-[18px]">
               add_task
             </span>
@@ -43,7 +63,7 @@ export function DashboardOverview() {
           </div>
           <div className="my-lg">
             <div className="text-[64px] leading-none font-bold text-primary tracking-tighter">
-              12
+              {stats.activeTasks}
             </div>
             <p className="font-body-sm text-body-sm text-secondary mt-1 flex items-center gap-1">
               <span className="material-symbols-outlined text-[16px]">
@@ -74,9 +94,9 @@ export function DashboardOverview() {
                 +9
               </div>
             </div>
-            <button className="ml-auto text-primary font-label-md text-label-md hover:underline">
+            <Link href="/teams" className="ml-auto text-primary font-label-md text-label-md hover:underline">
               View all
-            </button>
+            </Link>
           </div>
         </div>
 

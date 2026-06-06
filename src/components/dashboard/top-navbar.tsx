@@ -1,58 +1,34 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-
 export function TopNavBar() {
-  const pathname = usePathname();
-  const [searchPlaceholder, setSearchPlaceholder] = useState("Search workspace...");
-
-  useEffect(() => {
-    if (pathname.startsWith("/teams")) {
-      setSearchPlaceholder("Search teams...");
-    } else if (pathname.startsWith("/tasks")) {
-      setSearchPlaceholder("Search tasks...");
-    } else if (pathname.startsWith("/meetings")) {
-      setSearchPlaceholder("Search meetings...");
-    } else if (pathname.startsWith("/chat")) {
-      setSearchPlaceholder("Search conversations...");
-    } else if (pathname.startsWith("/ai")) {
-      setSearchPlaceholder("Ask AI assistant...");
-    } else if (pathname.startsWith("/settings")) {
-      setSearchPlaceholder("Search settings...");
-    } else {
-      setSearchPlaceholder("Search workspace...");
-    }
-  }, [pathname]);
-
   return (
     <header className="bg-surface text-primary font-body-md text-body-md fixed top-0 right-0 left-64 h-16 border-b border-outline-variant flex items-center justify-between px-md z-40 transition-all duration-300">
       {/* Search Bar (Left) */}
-      <div className="flex-1 max-w-md relative flex items-center">
-        <span className="material-symbols-outlined absolute left-3 text-on-surface-variant">
-          search
-        </span>
-        <input
-          className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-4 py-1.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300 font-body-sm text-body-sm placeholder:text-on-surface-variant placeholder:transition-all"
-          placeholder={searchPlaceholder}
-          type="text"
-        />
+      <div className="flex-1 max-w-3/4">
+        <div className="relative hidden md:block">
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">
+            search
+          </span>
+          <input
+            className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-4 py-2 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-shadow shadow-[0_1px_2px_0_rgba(26,48,43,0.05)]"
+            placeholder="search workspace..."
+            type="text"
+          />
+        </div>
+        {/* Mobile Menu Button */}
+        <button className="md:hidden p-2 text-on-surface hover:bg-surface-container-low rounded-lg transition-colors">
+          <span className="material-symbols-outlined">menu</span>
+        </button>
       </div>
 
       {/* Actions (Right) */}
       <div className="flex items-center gap-sm">
-        <button className="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors flex items-center justify-center">
-          <span className="material-symbols-outlined" data-icon="notifications">
-            notifications
-          </span>
-        </button>
-
         <button className="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors flex items-center justify-center relative">
           <span
             className="material-symbols-outlined"
-            data-icon="notifications_active"
+            data-icon="notifications"
           >
-            notifications_active
+            notifications
           </span>
           <span className="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
         </button>
