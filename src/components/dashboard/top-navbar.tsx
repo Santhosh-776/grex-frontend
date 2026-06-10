@@ -1,8 +1,18 @@
 "use client";
 
+import { useWorkspaceStore } from "@/store/useWorkspaceStore";
+import { cn } from "@/lib/utils";
+
 export function TopNavBar() {
+  const sidebarOpen = useWorkspaceStore((state) => state.sidebarOpen);
+
   return (
-    <header className="bg-surface text-primary font-body-md text-body-md fixed top-0 right-0 left-64 h-16 border-b border-outline-variant flex items-center justify-between px-md z-40 transition-all duration-300">
+    <header 
+      className={cn(
+        "bg-surface text-primary font-body-md text-body-md fixed top-0 right-0 h-16 border-b border-outline-variant flex items-center justify-between px-md z-40 transition-all duration-300",
+        sidebarOpen ? "left-64" : "left-[80px]"
+      )}
+    >
       {/* Search Bar (Left) */}
       <div className="flex-1 max-w-3/4">
         <div className="relative hidden md:block">

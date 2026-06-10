@@ -39,6 +39,7 @@ export interface User {
   name: string;
   email: string;
   profileImage: string | null;
+  jobTitle?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -56,6 +57,8 @@ export interface Team {
   id: string;
   name: string;
   description: string | null;
+  shortDescription?: string | null;
+  icon?: string | null;
   userId: string;
   createdAt: string;
   
@@ -109,4 +112,18 @@ export interface Notification {
   taskId?: string | null;
   teamId?: string | null;
   meetingId?: string | null;
+}
+
+export interface WorkspaceFile {
+  id: string;
+  teamId: string;
+  name: string;
+  type: "folder" | "image" | "document" | "spreadsheet" | "other";
+  size?: number; // In bytes
+  url?: string;
+  ownerId: string;
+  lastModified: string;
+  
+  // Relations
+  owner?: User;
 }

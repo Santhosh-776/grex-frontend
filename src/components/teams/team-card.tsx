@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export interface TeamCardProps {
@@ -12,6 +13,7 @@ export interface TeamCardProps {
   activeTasks: number;
   actionText: string;
   actionIcon: string;
+  href?: string;
 }
 
 export function TeamCard({
@@ -24,6 +26,7 @@ export function TeamCard({
   activeTasks,
   actionText,
   actionIcon,
+  href = "#",
 }: TeamCardProps) {
   // Show up to 3 avatars, plus a +X bubble if there are more
   const displayMembers = members.slice(0, 3);
@@ -84,7 +87,8 @@ export function TeamCard({
           </div>
         </div>
         
-        <button 
+        <Link 
+          href={href}
           className={cn(
             "w-full py-2 px-4 rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-2 group-hover:bg-surface-container-low",
             actionText === "Join Team" 
@@ -96,7 +100,7 @@ export function TeamCard({
           <span className="material-symbols-outlined text-[16px] opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300">
             {actionIcon}
           </span>
-        </button>
+        </Link>
       </div>
     </div>
   );

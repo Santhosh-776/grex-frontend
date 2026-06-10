@@ -34,6 +34,7 @@ export function TeamsGrid() {
           activeTasks={team._count?.tasks || 0}
           actionText="View Details"
           actionIcon={team.userId === "currentUser" ? "arrow_forward" : "group_add"}
+          href={`/teams/${team.id}`}
         />
       ))}
     </div>

@@ -49,3 +49,34 @@ export async function createTeam(data: Partial<Team>): Promise<Team> {
   mockTeams.unshift(newTeam); // Add to mock DB
   return newTeam;
 }
+
+export async function fetchTeamDetails(teamId: string) {
+  await delay(800);
+  
+  // Find team or return a generic one if not found (since it's a mock)
+  const foundTeam = mockTeams.find(t => t.id === teamId);
+  const team: Team = foundTeam || {
+    id: teamId,
+    name: "Green Innovation Project",
+    description: "The Green Innovation Project aims to overhaul our global logistics network, reducing carbon footprint by 30% over the next fiscal year. This space is for sharing research, tracking milestones, and collaborating on vendor assessments.",
+    userId: "currentUser",
+    createdAt: new Date().toISOString(),
+    icon: "eco",
+    _count: { members: 12, tasks: 28 }
+  };
+  
+  return {
+    ...team,
+    shortDescription: "Cross-functional team dedicated to sustainable supply chain solutions.",
+    tags: ["Sustainability", "Logistics", "High Priority"],
+    recentFiles: [
+      { id: "f1", name: "Q3 Emissions Report.pdf", icon: "picture_as_pdf", color: "bg-error-container text-on-error-container", metadata: "Modified 2h ago by Sarah J." },
+      { id: "f2", name: "Vendor Assessment Template.docx", icon: "description", color: "bg-secondary-container text-on-secondary-container", metadata: "Modified yesterday by Alex T." }
+    ],
+    members: [
+      { id: "m1", name: "Sarah Jenkins", role: "Project Lead", avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDk3amPRxNBmCdO_nS65ockQ5suPjCd4OylzApIxJC7Xbm_QshwmF-dzv7eMuMjvYatfqw6dZCFHi76ff8R5hjx9WjDS_N3zzsUj6RCmIht8ec1MdD-9Xm4RQ0v7d4YNxb_bhOhUq9ziC4gomsmDrDsTEGWyIg386-oEgQiMrD2ObyQTDfQ3jX1cowhqg9dnmZU7x6KtRRMSmaTDGYFGPbwsBbmqez5qC8koO4R76qc2dH7fc04ikSdKnt1P269Pyrl0WUert77L54C", initials: null, initialsBg: null },
+      { id: "m2", name: "Alex Torres", role: "Logistics Analyst", avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuB3NQF0Ve6Lm6wOZxVrzek3TMyqjhhgsinfakIy1sCk3WxNSURZLjjcqv1RicsyDvTVp6VT1UmklD0QaE5BPCnu_evAmYnLWoRG3N3Lww6LD4RHIUE03tDHqtxm_vCP2JmJnaSRO-b0Op6PbOEMjxa6AoDt72hvo4GcPblpf2DqCDZ2NtKPlOBCQ0NnegtBcYUWGICTO1RuJmeBVAVtr4mZIUwS3tFslfg7tkWDFF0xpwRC2GdJatd8aIUfGcfCGNrvyHkiSXPOkHjD", initials: null, initialsBg: null },
+      { id: "m3", name: "Marcus Johnson", role: "Sustainability Expert", avatarUrl: null, initials: "MJ", initialsBg: "bg-tertiary-container text-on-tertiary-container" }
+    ]
+  };
+}
