@@ -32,7 +32,7 @@ export function TeamPeopleView({ teamId }: TeamPeopleViewProps) {
   );
 
   return (
-    <div className="flex flex-col max-w-7xl mx-auto">
+    <div className="flex flex-col w-full">
       <TeamPeopleToolbar 
         teamId={teamId}
         searchQuery={searchQuery}

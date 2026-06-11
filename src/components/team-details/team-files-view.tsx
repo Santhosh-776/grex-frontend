@@ -32,7 +32,7 @@ export function TeamFilesView({ teamId }: TeamFilesViewProps) {
   const paginatedFiles = filteredFiles.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
-    <div className="max-w-6xl mx-auto bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm min-h-[500px] flex flex-col">
+    <div className="w-full bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm min-h-[500px] flex flex-col">
       <TeamFilesToolbar 
         teamId={teamId}
         searchQuery={searchQuery}

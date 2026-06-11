@@ -11,12 +11,14 @@ import { TeamFiles } from "@/components/team-details/team-files";
 import { TeamMembers } from "@/components/team-details/team-members";
 import { TeamFilesView } from "@/components/team-details/team-files-view";
 import { TeamPeopleView } from "@/components/team-details/team-people-view";
+import { TeamSettingsView } from "@/components/team-details/team-settings-view";
+import { TeamTasksView } from "@/components/team-details/tasks/team-tasks-view";
 import { TeamOverviewSkeleton } from "@/components/skeletons/team-overview-skeleton";
 
 export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: string }> }) {
   // Unwrap the params Promise using React.use()
   const { teamId } = use(params);
-  
+
   const { data: team, isLoading, isError } = useTeamDetails(teamId);
   const [activeTab, setActiveTab] = useState("Overview");
 
@@ -31,20 +33,20 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
   return (
     <>
       <TeamBreadcrumbs teamName={team?.name} isLoading={isLoading} />
-      
+
       {isLoading || !team ? (
         <div className="animate-pulse">
           <div className="h-16 w-16 bg-surface-container-high rounded-xl mb-4"></div>
           <div className="h-8 w-64 bg-surface-container-high rounded mb-2"></div>
           <div className="h-4 w-96 bg-surface-container-high rounded mb-8"></div>
         </div>
-      ) : (
-        <TeamHeader 
-          icon={team.icon || "group"} 
-          name={team.name} 
-          description={team.shortDescription || team.description || ""} 
+      ) : activeTab !== "Tasks" && activeTab !== "Settings" ? (
+        <TeamHeader
+          icon={team.icon || "group"}
+          name={team.name}
+          description={team.shortDescription || team.description || ""}
         />
-      )}
+      ) : null}
 
       <TeamTabs activeTab={activeTab} onTabChange={setActiveTab} />
 
@@ -57,17 +59,17 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
               {/* Left Column (Description & Files) */}
               <div className="col-span-1 lg:col-span-8 flex flex-col gap-md">
                 <TeamAbout description={team.description || ""} tags={team.tags} />
-                <TeamFiles 
-                  files={team.recentFiles} 
+                <TeamFiles
+                  files={team.recentFiles}
                   onViewAll={() => setActiveTab("Files")}
                 />
               </div>
 
               {/* Right Column (Team Members) */}
               <div className="col-span-1 lg:col-span-4">
-                <TeamMembers 
-                  totalCount={team._count?.members || 0} 
-                  members={team.members} 
+                <TeamMembers
+                  totalCount={team._count?.members || 0}
+                  members={team.members}
                   onViewAll={() => setActiveTab("People")}
                 />
               </div>
@@ -75,16 +77,27 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
           )}
         </>
       )}
-      
+
       {activeTab === "Files" && (
         <TeamFilesView teamId={teamId} />
+      )}
+
+      {activeTab === "Tasks" && (
+        <TeamTasksView teamId={teamId} />
       )}
 
       {activeTab === "People" && (
         <TeamPeopleView teamId={teamId} />
       )}
-      
-      {activeTab !== "Overview" && activeTab !== "Files" && activeTab !== "People" && (
+
+      {activeTab === "Settings" && (
+        <>
+
+          <TeamSettingsView teamId={teamId} />
+        </>
+      )}
+
+      {activeTab !== "Overview" && activeTab !== "Files" && activeTab !== "People" && activeTab !== "Settings" && activeTab !== "Tasks" && (
         <div className="py-xl text-center border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant font-body-lg">
           {activeTab} features coming soon!
         </div>

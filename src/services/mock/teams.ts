@@ -80,3 +80,31 @@ export async function fetchTeamDetails(teamId: string) {
     ]
   };
 }
+
+export async function updateTeam(teamId: string, data: Partial<Team>): Promise<Team> {
+  await delay(1000);
+  const index = mockTeams.findIndex(t => t.id === teamId);
+  if (index !== -1) {
+    mockTeams[index] = { ...mockTeams[index], ...data };
+    return mockTeams[index];
+  }
+  
+  // If not found in mock array (like generic details), mock success
+  return {
+    id: teamId,
+    name: data.name || "Updated Team",
+    description: data.description || "",
+    shortDescription: data.shortDescription || "",
+    userId: "currentUser",
+    createdAt: new Date().toISOString(),
+  };
+}
+
+export async function deleteTeam(teamId: string): Promise<void> {
+  await delay(1000);
+  const index = mockTeams.findIndex(t => t.id === teamId);
+  if (index !== -1) {
+    mockTeams.splice(index, 1);
+  }
+}
+

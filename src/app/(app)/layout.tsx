@@ -18,7 +18,7 @@ export default function AppLayout({
       <SideNavBar />
 
       {/* Main Workspace Area - offset by sidebar width */}
-      <div 
+      <div
         className={cn(
           "flex-1 flex flex-col h-screen relative transition-all duration-300",
           sidebarOpen ? "ml-64" : "ml-[80px]"
@@ -28,7 +28,7 @@ export default function AppLayout({
 
         {/* Scrollable Canvas area for the specific route's page.tsx */}
         <main className="flex-1 overflow-y-auto mt-16 p-margin-desktop bg-surface pb-xl">
-          <div className="max-w-[1400px] mx-auto flex flex-col gap-xl">
+          <div className="max-w-[1400px] mx-auto flex flex-col gap-md">
             {children}
           </div>
         </main>

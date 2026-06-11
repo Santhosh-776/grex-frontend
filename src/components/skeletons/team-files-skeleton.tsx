@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function TeamFilesSkeleton() {
   return (
-    <div className="max-w-6xl mx-auto bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm min-h-[500px] flex flex-col">
+    <div className="w-full bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm min-h-[500px] flex flex-col">
       {/* Toolbar Skeleton */}
       <div className="p-md border-b border-outline-variant flex flex-col sm:flex-row justify-between gap-4">
         <Skeleton className="h-10 w-full sm:w-80 rounded-lg" />

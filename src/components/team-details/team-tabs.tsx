@@ -7,7 +7,7 @@ interface TeamTabsProps {
   onTabChange: (tab: string) => void;
 }
 
-const TABS = ["Overview", "Files", "People", "Settings"];
+const TABS = ["Overview", "Tasks", "Files", "People", "Settings"];
 
 export function TeamTabs({ activeTab, onTabChange }: TeamTabsProps) {
   return (
