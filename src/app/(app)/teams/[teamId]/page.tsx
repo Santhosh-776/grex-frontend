@@ -10,7 +10,7 @@ import { TeamAbout } from "@/components/team-details/team-about";
 import { TeamFiles } from "@/components/team-details/team-files";
 import { TeamMembers } from "@/components/team-details/team-members";
 import { TeamFilesView } from "@/components/team-details/team-files-view";
-import { TeamPeopleView } from "@/components/team-details/team-people-view";
+import { TeamPeopleView } from "@/components/team-details/people/team-people-view";
 import { TeamSettingsView } from "@/components/team-details/team-settings-view";
 import { TeamTasksView } from "@/components/team-details/tasks/team-tasks-view";
 import { TeamOverviewSkeleton } from "@/components/skeletons/team-overview-skeleton";
