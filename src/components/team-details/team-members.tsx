@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface TeamMember {
   id: string;
@@ -26,12 +27,12 @@ export function TeamMembers({ totalCount, members, onViewAll }: TeamMembersProps
           <span className="bg-surface-container px-2 py-1 rounded text-on-surface font-label-sm">
             {totalCount}
           </span>
-          <button 
+          <Button variant="unstyled" size="none" 
             onClick={onViewAll}
             className="text-secondary font-label-md hover:underline transition-colors cursor-pointer"
           >
             View All
-          </button>
+          </Button>
         </div>
       </div>
       
@@ -62,10 +63,10 @@ export function TeamMembers({ totalCount, members, onViewAll }: TeamMembersProps
         ))}
       </div>
       
-      <button className="w-full mt-md py-2 border border-outline-variant border-dashed rounded-lg text-secondary font-label-md hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+      <Button variant="unstyled" size="none" className="w-full mt-md py-2 border border-outline-variant border-dashed rounded-lg text-secondary font-label-md hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
         <span className="material-symbols-outlined text-[18px]">person_add</span>
         Invite Member
-      </button>
+      </Button>
     </div>
   );
 }

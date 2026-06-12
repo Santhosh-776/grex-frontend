@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useUpdateTeam } from "@/hooks/use-teams";
+import { Button } from "@/components/ui/button";
 
 interface TeamSettingsFormProps {
   team: {
@@ -108,7 +109,7 @@ export function TeamSettingsForm({ team }: TeamSettingsFormProps) {
               Saved!
             </span>
           )}
-          <button
+          <Button variant="unstyled" size="none"
             type="submit"
             disabled={!isChanged || updateMutation.isPending}
             className="bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm flex items-center gap-2 cursor-pointer"
@@ -117,7 +118,7 @@ export function TeamSettingsForm({ team }: TeamSettingsFormProps) {
               <span className="material-symbols-outlined animate-spin text-[18px]">sync</span>
             )}
             Save Changes
-          </button>
+          </Button>
         </div>
       </form>
     </section>

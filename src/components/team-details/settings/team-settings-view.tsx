@@ -6,6 +6,7 @@ import { TeamSettingsForm } from "./team-settings-form";
 import { TeamSettingsDangerZone } from "./team-settings-danger-zone";
 import { TeamSettingsPrivacy } from "./team-settings-privacy";
 import { TeamSettingsSkeleton } from "@/components/skeletons/team-settings-skeleton";
+import { Button } from "@/components/ui/button";
 
 interface TeamSettingsViewProps {
   teamId: string;
@@ -36,7 +37,7 @@ export function TeamSettingsView({ teamId }: TeamSettingsViewProps) {
         {/* Section Navigation */}
         <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-2 shadow-[0_2px_12px_rgba(26,48,43,0.04)]">
           <nav className="flex flex-col gap-1">
-            <button
+            <Button variant="unstyled" size="none"
               onClick={() => setActiveSection("general")}
               className={`w-full px-4 py-2.5 rounded-lg font-label-md text-label-md flex items-center justify-between transition-all text-left ${activeSection === "general"
                   ? "bg-surface-container-low text-primary font-semibold border-l-2 border-primary"
@@ -47,9 +48,9 @@ export function TeamSettingsView({ teamId }: TeamSettingsViewProps) {
               {activeSection === "general" && (
                 <span className="material-symbols-outlined text-[18px]">chevron_right</span>
               )}
-            </button>
+            </Button>
 
-            <button
+            <Button variant="unstyled" size="none"
               onClick={() => setActiveSection("danger")}
               className={`w-full px-4 py-2.5 rounded-lg font-label-md text-label-md flex items-center justify-between transition-all mt-4 text-left ${activeSection === "danger"
                   ? "bg-error-container/20 text-error font-semibold border-l-2 border-error"
@@ -60,7 +61,7 @@ export function TeamSettingsView({ teamId }: TeamSettingsViewProps) {
               {activeSection === "danger" && (
                 <span className="material-symbols-outlined text-[18px]">chevron_right</span>
               )}
-            </button>
+            </Button>
           </nav>
         </div>
 

@@ -1,4 +1,5 @@
 import { useInviteMember } from "@/hooks/use-people";
+import { Button } from "@/components/ui/button";
 
 interface TeamPeopleToolbarProps {
   teamId: string;
@@ -28,18 +29,18 @@ export function TeamPeopleToolbar({ teamId, searchQuery, onSearchChange }: TeamP
         />
       </div>
       <div className="flex items-center gap-3 w-full sm:w-auto">
-        <button className="flex items-center justify-center gap-2 bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md py-2 px-4 rounded-lg hover:bg-surface-container-low transition-colors shadow-sm cursor-pointer">
+        <Button variant="unstyled" size="none" className="flex items-center justify-center gap-2 bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md py-2 px-4 rounded-lg hover:bg-surface-container-low transition-colors shadow-sm cursor-pointer">
           <span className="material-symbols-outlined text-[18px]">filter_list</span>
           Filter
-        </button>
-        <button
+        </Button>
+        <Button variant="unstyled" size="none"
           onClick={handleInvite}
           disabled={inviteMutation.isPending}
           className="flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md py-2 px-4 rounded-lg hover:bg-primary-container hover:text-primary-fixed shadow-sm transition-colors w-full sm:w-auto cursor-pointer disabled:opacity-50"
         >
           <span className="material-symbols-outlined text-[18px]">person_add</span>
           {inviteMutation.isPending ? "Inviting..." : "Invite Member"}
-        </button>
+        </Button>
       </div>
     </div>
   );

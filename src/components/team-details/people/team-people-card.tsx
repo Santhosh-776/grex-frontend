@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { TeamMember, Role } from "@/types";
 import { useRemoveMember, useUpdateMemberRole } from "@/hooks/use-people";
+import { Button } from "@/components/ui/button";
 
 interface TeamPeopleCardProps {
   member: TeamMember;
@@ -82,23 +83,23 @@ export function TeamPeopleCard({ member, teamId }: TeamPeopleCardProps) {
         </div>
         
         <div className="relative" ref={menuRef}>
-          <button 
+          <Button variant="unstyled" size="none" 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="text-outline hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-container-low cursor-pointer"
           >
             <span className="material-symbols-outlined">more_vert</span>
-          </button>
+          </Button>
           
           {isMenuOpen && (
             <div className="absolute right-0 top-full mt-1 w-48 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-level-2 py-1 z-10 flex flex-col text-body-sm font-body-sm">
               <div className="px-3 py-1 text-xs text-on-surface-variant font-bold uppercase tracking-wider">Change Role</div>
-              <button onClick={() => handleRoleChange(Role.ADMIN)} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Admin</button>
-              <button onClick={() => handleRoleChange(Role.MEMBER)} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Member</button>
-              <button onClick={() => handleRoleChange(Role.VIEWER)} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Viewer</button>
+              <Button variant="unstyled" size="none" onClick={() => handleRoleChange(Role.ADMIN)} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Admin</Button>
+              <Button variant="unstyled" size="none" onClick={() => handleRoleChange(Role.MEMBER)} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Member</Button>
+              <Button variant="unstyled" size="none" onClick={() => handleRoleChange(Role.VIEWER)} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Viewer</Button>
               <div className="h-px bg-outline-variant my-1"></div>
-              <button onClick={handleRemove} className="px-4 py-2 text-left hover:bg-error-container text-error transition-colors flex items-center justify-between">
+              <Button variant="unstyled" size="none" onClick={handleRemove} className="px-4 py-2 text-left hover:bg-error-container text-error transition-colors flex items-center justify-between">
                 Remove <span className="material-symbols-outlined text-[16px]">person_remove</span>
-              </button>
+              </Button>
             </div>
           )}
         </div>

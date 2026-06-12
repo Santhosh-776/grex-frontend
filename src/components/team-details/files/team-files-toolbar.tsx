@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useUploadFile } from "@/hooks/use-files";
+import { Button } from "@/components/ui/button";
 
 interface TeamFilesToolbarProps {
   teamId: string;
@@ -44,12 +45,12 @@ export function TeamFilesToolbar({ teamId, searchQuery, onSearchChange }: TeamFi
 
       {/* Actions */}
       <div className="flex items-center space-x-3 w-full sm:w-auto">
-        <button className="flex-1 sm:flex-none px-4 py-2 border border-outline-variant text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors flex items-center justify-center space-x-2 cursor-pointer">
+        <Button variant="unstyled" size="none" className="flex-1 sm:flex-none px-4 py-2 border border-outline-variant text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors flex items-center justify-center space-x-2 cursor-pointer">
           <span className="material-symbols-outlined text-[20px]">create_new_folder</span>
           <span>New Folder</span>
-        </button>
+        </Button>
         
-        <button 
+        <Button variant="unstyled" size="none" 
           onClick={handleUploadClick}
           disabled={uploadMutation.isPending}
           className="flex-1 sm:flex-none px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 shadow-sm transition-opacity flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
@@ -58,7 +59,7 @@ export function TeamFilesToolbar({ teamId, searchQuery, onSearchChange }: TeamFi
             {uploadMutation.isPending ? "hourglass_empty" : "upload"}
           </span>
           <span>{uploadMutation.isPending ? "Uploading..." : "Upload"}</span>
-        </button>
+        </Button>
 
         {/* Hidden File Picker */}
         <input 

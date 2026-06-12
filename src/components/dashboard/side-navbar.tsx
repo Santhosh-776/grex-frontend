@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: "dashboard" },
   { name: "Teams", href: "/teams", icon: "groups" },
-  { name: "Tasks", href: "/tasks", icon: "assignment" },
   { name: "Meetings", href: "/meetings", icon: "video_call" },
   { name: "Chat", href: "/chat", icon: "forum" },
   { name: "AI Assistant", href: "/ai", icon: "smart_toy" },
@@ -29,12 +29,12 @@ export function SideNavBar() {
       {/* Header */}
       <div className={cn("mb-lg flex", sidebarOpen ? "items-center px-4" : "flex-col items-center gap-4")}>
         <div className={cn("flex items-center", sidebarOpen ? "gap-3" : "flex-col gap-4")}>
-          <button
+          <Button variant="unstyled" size="none"
             onClick={toggleSidebar}
             className="w-10 h-10 rounded-full flex items-center justify-center bg-tertiary-container hover:bg-tertiary-fixed/20 transition-colors cursor-pointer shrink-0 text-on-tertiary"
           >
             <span className="material-symbols-outlined text-[24px]">menu</span>
-          </button>
+          </Button>
 
           <div className={cn("flex items-center", sidebarOpen ? "gap-2" : "justify-center")}>
             <img
@@ -68,7 +68,7 @@ export function SideNavBar() {
                   ? sidebarOpen
                     ? "text-primary-fixed bg-primary-container opacity-90 mx-2"
                     : "text-primary-fixed bg-primary-container opacity-90 mx-auto w-10"
-                  : "text-on-tertiary-container hover:text-on-tertiary hover:bg-surface-container-highest cursor-pointer"
+                  : "text-on-tertiary-container hover:text-secondary hover:bg-surface-container-highest cursor-pointer"
               )}
             >
               <span
@@ -86,16 +86,16 @@ export function SideNavBar() {
         })}
       </div>
 
-      {/* CTA */}
+      {/* CTA
       <div className={cn("mt-auto mb-md flex justify-center", sidebarOpen ? "px-gutter" : "px-2")}>
-        <button className={cn(
+        <Button variant="unstyled" size="none" className={cn(
           "bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed transition-colors py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap overflow-hidden",
           sidebarOpen ? "w-full" : "w-10 px-0"
         )}>
           <span className="material-symbols-outlined text-[18px]">add</span>
           {sidebarOpen && "New Project"}
-        </button>
-      </div>
+        </Button>
+      </div> */}
 
       {/* Footer Links */}
       <div className="px-2 flex flex-col gap-xs border-t border-tertiary-container pt-sm">

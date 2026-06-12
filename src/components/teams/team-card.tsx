@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export interface TeamCardProps {
   icon: string;
@@ -47,9 +48,9 @@ export function TeamCard({
               Private
             </div>
           )}
-          <button className="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-md hover:bg-surface-container-low">
+          <Button variant="unstyled" size="none" className="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-md hover:bg-surface-container-low">
             <span className="material-symbols-outlined text-[20px]">more_vert</span>
-          </button>
+          </Button>
         </div>
       </div>
       

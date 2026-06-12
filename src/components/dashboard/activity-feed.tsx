@@ -1,6 +1,7 @@
 "use client";
 
 import { useRecentActivity } from "@/hooks/use-dashboard";
+import { Button } from "@/components/ui/button";
 
 export function ActivityFeed() {
   const { data: activities, isLoading, isError } = useRecentActivity();
@@ -77,12 +78,12 @@ export function ActivityFeed() {
         ))}
       </div>
       <div className="mt-md text-center">
-        <button 
+        <Button variant="unstyled" size="none" 
           onClick={() => alert("Loading more activity...")}
           className="text-secondary font-label-md text-label-md hover:text-primary transition-colors hover:underline"
         >
           Load More Activity
-        </button>
+        </Button>
       </div>
     </div>
   );

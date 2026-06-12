@@ -3,6 +3,7 @@
 import { Task } from "@/services/mock/tasks";
 import { TaskCard } from "./task-card";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface KanbanColumnProps {
   title: string;
@@ -32,9 +33,9 @@ export function KanbanColumn({ title, tasks, colorClass, icon, isDoneColumn }: K
             {tasks.length}
           </span>
         </h3>
-        <button className="text-on-surface-variant hover:text-primary">
+        <Button variant="unstyled" size="none" className="text-on-surface-variant hover:text-primary">
           <span className="material-symbols-outlined text-[18px]">more_horiz</span>
-        </button>
+        </Button>
       </div>
       <div className="flex flex-col gap-sm overflow-y-auto pr-1 pb-1 kanban-scroll">
         {tasks.map((task) => (
@@ -42,10 +43,10 @@ export function KanbanColumn({ title, tasks, colorClass, icon, isDoneColumn }: K
         ))}
       </div>
       {!isDoneColumn && (
-        <button className="w-full mt-2 py-2 flex items-center justify-center gap-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest rounded-lg font-label-md text-label-md transition-colors border border-transparent hover:border-outline-variant">
+        <Button variant="unstyled" size="none" className="w-full mt-2 py-2 flex items-center justify-center gap-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest rounded-lg font-label-md text-label-md transition-colors border border-transparent hover:border-outline-variant">
           <span className="material-symbols-outlined text-[18px]">add</span>
           Add Task
-        </button>
+        </Button>
       )}
     </div>
   );

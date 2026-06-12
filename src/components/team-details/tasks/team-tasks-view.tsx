@@ -2,6 +2,7 @@
 
 import { useTasks } from "@/hooks/use-tasks";
 import { KanbanColumn } from "./kanban-column";
+import { Button } from "@/components/ui/button";
 
 interface TeamTasksViewProps {
   teamId: string;
@@ -52,15 +53,15 @@ export function TeamTasksView({ teamId }: TeamTasksViewProps) {
             />
           </div>
           {/* Filter */}
-          <button className="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors shadow-sm">
+          <Button variant="unstyled" size="none" className="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors shadow-sm">
             <span className="material-symbols-outlined text-[18px]">filter_list</span>
             Filter
-          </button>
+          </Button>
           {/* New Task CTA */}
-          <button className="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-md">
+          <Button variant="unstyled" size="none" className="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-md">
             <span className="material-symbols-outlined text-[18px]">add</span>
             New Task
-          </button>
+          </Button>
         </div>
       </div>
 

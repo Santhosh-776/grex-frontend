@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Task, TaskStatus } from "@/services/mock/tasks";
 import { useUpdateTaskStatus } from "@/hooks/use-tasks";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface TaskCardProps {
   task: Task;
@@ -62,17 +63,17 @@ export function TaskCard({ task }: TaskCardProps) {
           {task.priority}
         </span>
         <div className="relative" ref={dropdownRef}>
-          <button
+          <Button variant="unstyled" size="none"
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             className="material-symbols-outlined text-[16px] text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary"
           >
             edit
-          </button>
+          </Button>
           
           {isDropdownOpen && (
             <div className="absolute right-0 top-6 w-40 bg-surface-container-lowest rounded-lg shadow-md border border-outline-variant z-50 py-1 flex flex-col no-underline text-left">
               {statusOptions.map((option) => (
-                <button
+                <Button variant="unstyled" size="none"
                   key={option.value}
                   onClick={() => handleStatusChange(option.value)}
                   className="flex items-center gap-2 px-3 py-2 hover:bg-surface-container-low transition-colors text-left"
@@ -95,7 +96,7 @@ export function TaskCard({ task }: TaskCardProps) {
                   {task.status === option.value && (
                     <span className="material-symbols-outlined text-[16px] ml-auto text-primary">check</span>
                   )}
-                </button>
+                </Button>
               ))}
             </div>
           )}

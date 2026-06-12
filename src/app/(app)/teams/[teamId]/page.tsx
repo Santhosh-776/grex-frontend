@@ -7,11 +7,11 @@ import { TeamBreadcrumbs } from "@/components/team-details/team-breadcrumbs";
 import { TeamHeader } from "@/components/team-details/team-header";
 import { TeamTabs } from "@/components/team-details/team-tabs";
 import { TeamAbout } from "@/components/team-details/team-about";
-import { TeamFiles } from "@/components/team-details/team-files";
+import { TeamFiles } from "@/components/team-details/files/team-files";
 import { TeamMembers } from "@/components/team-details/team-members";
-import { TeamFilesView } from "@/components/team-details/team-files-view";
+import { TeamFilesView } from "@/components/team-details/files/team-files-view";
 import { TeamPeopleView } from "@/components/team-details/people/team-people-view";
-import { TeamSettingsView } from "@/components/team-details/team-settings-view";
+import { TeamSettingsView } from "@/components/team-details/settings/team-settings-view";
 import { TeamTasksView } from "@/components/team-details/tasks/team-tasks-view";
 import { TeamOverviewSkeleton } from "@/components/skeletons/team-overview-skeleton";
 
@@ -40,7 +40,7 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
           <div className="h-8 w-64 bg-surface-container-high rounded mb-2"></div>
           <div className="h-4 w-96 bg-surface-container-high rounded mb-8"></div>
         </div>
-      ) : activeTab !== "Tasks" && activeTab !== "Settings" ? (
+      ) : activeTab === "Overview" ? (
         <TeamHeader
           icon={team.icon || "group"}
           name={team.name}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useCreateTeam } from "@/hooks/use-teams";
+import { Button } from "@/components/ui/button";
 
 interface CreateTeamModalProps {
   isOpen: boolean;
@@ -47,12 +48,12 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
         {/* Header */}
         <div className="px-md py-sm border-b border-surface-variant flex items-center justify-between bg-surface-bright">
           <h2 className="font-headline-md text-headline-md text-on-surface">Create New Team</h2>
-          <button 
+          <Button variant="unstyled" size="none" 
             onClick={onClose}
             className="text-on-surface-variant hover:text-on-surface transition-colors p-2 rounded-full hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <span className="material-symbols-outlined">close</span>
-          </button>
+          </Button>
         </div>
 
         {/* Body */}
@@ -104,7 +105,7 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
             </div>
             
             {/* Tailwind Custom Toggle */}
-            <button 
+            <Button variant="unstyled" size="none" 
               type="button"
               onClick={() => setIsPrivate(!isPrivate)}
               className={cn(
@@ -118,7 +119,7 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
                   isPrivate ? "translate-x-[1.5rem]" : "translate-x-0.5"
                 )} 
               />
-            </button>
+            </Button>
           </div>
 
           {/* Invite Members */}
@@ -140,37 +141,37 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
             
             {/* Suggested Members */}
             <div className="flex flex-wrap gap-2 mt-2">
-              <button type="button" className="flex items-center gap-2 bg-surface-container-high hover:bg-surface-variant border border-surface-variant rounded-full py-1 px-3 transition-colors group">
+              <Button variant="unstyled" size="none" type="button" className="flex items-center gap-2 bg-surface-container-high hover:bg-surface-variant border border-surface-variant rounded-full py-1 px-3 transition-colors group">
                 <img alt="Alex Chen" className="w-6 h-6 rounded-full" src="https://i.pravatar.cc/150?img=11" />
                 <span className="font-label-sm text-label-sm text-on-surface group-hover:text-primary">Alex Chen</span>
                 <span className="material-symbols-outlined text-[16px] text-outline group-hover:text-primary">add</span>
-              </button>
-              <button type="button" className="flex items-center gap-2 bg-surface-container-high hover:bg-surface-variant border border-surface-variant rounded-full py-1 px-3 transition-colors group">
+              </Button>
+              <Button variant="unstyled" size="none" type="button" className="flex items-center gap-2 bg-surface-container-high hover:bg-surface-variant border border-surface-variant rounded-full py-1 px-3 transition-colors group">
                 <img alt="Maria Garcia" className="w-6 h-6 rounded-full" src="https://i.pravatar.cc/150?img=5" />
                 <span className="font-label-sm text-label-sm text-on-surface group-hover:text-primary">Maria Garcia</span>
                 <span className="material-symbols-outlined text-[16px] text-outline group-hover:text-primary">add</span>
-              </button>
+              </Button>
             </div>
           </div>
         </div>
 
         {/* Footer Actions */}
         <div className="px-md py-sm border-t border-surface-variant bg-surface-container-low flex justify-end gap-sm">
-          <button 
+          <Button variant="unstyled" size="none" 
             onClick={onClose}
             disabled={createTeamMutation.isPending}
             className="px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-colors focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50"
           >
             Cancel
-          </button>
-          <button 
+          </Button>
+          <Button variant="unstyled" size="none" 
             onClick={handleCreate}
             disabled={!teamName.trim() || createTeamMutation.isPending}
             className="px-4 py-2 rounded-lg font-label-md text-label-md bg-primary text-on-primary hover:bg-on-tertiary-fixed-variant transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm flex items-center gap-2 disabled:opacity-50"
           >
             {createTeamMutation.isPending ? "Creating..." : "Create Team"}
             {!createTeamMutation.isPending && <span className="material-symbols-outlined text-[18px]">arrow_forward</span>}
-          </button>
+          </Button>
         </div>
 
       </div>

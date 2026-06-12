@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDeleteTeam } from "@/hooks/use-teams";
+import { Button } from "@/components/ui/button";
 
 interface TeamSettingsDangerZoneProps {
   team: {
@@ -67,7 +68,7 @@ export function TeamSettingsDangerZone({ team }: TeamSettingsDangerZoneProps) {
 
       {/* Action */}
       <div className="flex justify-end">
-        <button
+        <Button variant="unstyled" size="none"
           onClick={handleDelete}
           disabled={!isMatched || deleteMutation.isPending}
           className="bg-error text-on-error font-label-md text-label-md px-6 py-2 rounded-lg hover:opacity-90 transition-opacity shadow-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
@@ -76,7 +77,7 @@ export function TeamSettingsDangerZone({ team }: TeamSettingsDangerZoneProps) {
             <span className="material-symbols-outlined animate-spin text-[18px]">sync</span>
           )}
           {deleteMutation.isPending ? "Deleting..." : "Delete Team"}
-        </button>
+        </Button>
       </div>
     </section>
   );

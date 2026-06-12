@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const filters = ["All Active", "My Teams", "Product", "Engineering"];
 
@@ -14,7 +15,7 @@ export function TeamsFilter() {
         {filters.map((filter) => {
           const isActive = filter === activeFilter;
           return (
-            <button
+            <Button variant="unstyled" size="none"
               key={filter}
               onClick={() => setActiveFilter(filter)}
               className={cn(
@@ -28,7 +29,7 @@ export function TeamsFilter() {
                 <span className="material-symbols-outlined text-[16px]">check</span>
               )}
               {filter}
-            </button>
+            </Button>
           );
         })}
       </div>

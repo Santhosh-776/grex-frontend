@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 
 interface TeamHeaderProps {
   icon: string;
@@ -21,12 +22,12 @@ export function TeamHeader({ icon, name, description }: TeamHeaderProps) {
         </div>
       </div>
       {/* <div className="flex gap-sm shrink-0">
-        <button className="px-4 py-2 rounded-lg border border-outline-variant text-secondary font-label-md hover:bg-surface-container-low transition-colors whitespace-nowrap cursor-pointer">
+        <Button variant="unstyled" size="none" className="px-4 py-2 rounded-lg border border-outline-variant text-secondary font-label-md hover:bg-surface-container-low transition-colors whitespace-nowrap cursor-pointer">
           Edit Team
-        </button>
-        <button className="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container hover:text-on-primary-container cursor-pointer transition-colors shadow-[0_1px_2px_0_rgba(26,48,43,0.05)] whitespace-nowrap">
+        </Button>
+        <Button variant="unstyled" size="none" className="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container hover:text-on-primary-container cursor-pointer transition-colors shadow-[0_1px_2px_0_rgba(26,48,43,0.05)] whitespace-nowrap">
           Share
-        </button>
+        </Button>
       </div> */}
     </div>
   );

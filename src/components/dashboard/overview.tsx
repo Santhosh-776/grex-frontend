@@ -2,6 +2,7 @@
 
 import { useDashboardStats } from "@/hooks/use-dashboard";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export function DashboardOverview() {
   const { data: stats, isLoading, isError } = useDashboardStats();
@@ -37,7 +38,7 @@ export function DashboardOverview() {
             </span>
             New Team
           </Link>
-          <button 
+          <Button variant="unstyled" size="none" 
             onClick={() => alert("New Task feature coming soon!")}
             className="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg shadow-level-2 hover:bg-tertiary transition-colors flex items-center gap-2"
           >
@@ -45,7 +46,7 @@ export function DashboardOverview() {
               add_task
             </span>
             New Task
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -106,9 +107,9 @@ export function DashboardOverview() {
             <h2 className="font-headline-md text-headline-md text-primary">
               Tasks Due Today
             </h2>
-            <button className="text-on-surface-variant hover:text-primary transition-colors">
+            <Button variant="unstyled" size="none" className="text-on-surface-variant hover:text-primary transition-colors">
               <span className="material-symbols-outlined">more_horiz</span>
-            </button>
+            </Button>
           </div>
           <div className="flex-1 flex flex-col gap-2">
             {/* Task Item */}

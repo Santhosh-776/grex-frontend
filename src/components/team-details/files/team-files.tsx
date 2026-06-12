@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface FileItem {
   id: string;
@@ -20,12 +21,12 @@ export function TeamFiles({ files, onViewAll }: TeamFilesProps) {
     <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-[0_1px_2px_0_rgba(26,48,43,0.05)]">
       <div className="flex items-center justify-between mb-md">
         <h3 className="font-headline-md text-headline-md text-primary">Recent Files</h3>
-        <button 
+        <Button variant="unstyled" size="none" 
           onClick={onViewAll}
           className="text-secondary font-label-md hover:underline transition-colors cursor-pointer"
         >
           View All
-        </button>
+        </Button>
       </div>
       
       {files && files.length > 0 ? (
@@ -48,9 +49,9 @@ export function TeamFiles({ files, onViewAll }: TeamFilesProps) {
                   </p>
                 </div>
               </div>
-              <button className="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-surface-container-highest rounded-md shrink-0">
+              <Button variant="unstyled" size="none" className="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-surface-container-highest rounded-md shrink-0">
                 <span className="material-symbols-outlined text-[20px]">more_horiz</span>
-              </button>
+              </Button>
             </div>
           ))}
         </div>

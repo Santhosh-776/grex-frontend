@@ -1,13 +1,17 @@
 "use client";
 
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
+import { useNotifications } from "@/hooks/use-notifications";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export function TopNavBar() {
-  const sidebarOpen = useWorkspaceStore((state) => state.sidebarOpen);
+  const { sidebarOpen, toggleNotifications } = useWorkspaceStore();
+  const { data: notifications } = useNotifications();
+  const hasUnread = notifications?.some((n) => !n.isRead);
 
   return (
-    <header 
+    <header
       className={cn(
         "bg-surface text-primary font-body-md text-body-md fixed top-0 right-0 h-16 border-b border-outline-variant flex items-center justify-between px-md z-40 transition-all duration-300",
         sidebarOpen ? "left-64" : "left-[80px]"
@@ -26,36 +30,38 @@ export function TopNavBar() {
           />
         </div>
         {/* Mobile Menu Button */}
-        <button className="md:hidden p-2 text-on-surface hover:bg-surface-container-low rounded-lg transition-colors">
+        <Button variant="unstyled" size="none" className="md:hidden p-2 text-on-surface hover:bg-surface-container-low rounded-lg transition-colors">
           <span className="material-symbols-outlined">menu</span>
-        </button>
+        </Button>
       </div>
 
       {/* Actions (Right) */}
       <div className="flex items-center gap-sm">
-        <button className="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors flex items-center justify-center relative">
+        <Button variant="unstyled" size="none" 
+          onClick={toggleNotifications}
+          className="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors flex items-center justify-center relative"
+        >
           <span
             className="material-symbols-outlined"
             data-icon="notifications"
           >
             notifications
           </span>
-          <span className="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
-        </button>
+          {hasUnread && (
+            <span className="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+          )}
+        </Button>
 
         <div className="h-8 w-px bg-outline-variant mx-1"></div>
 
-        <button className="flex items-center gap-2 hover:bg-surface-container-low p-1 pr-3 rounded-full transition-colors border border-transparent hover:border-outline-variant">
+        <Button variant="unstyled" size="none" className="flex items-center gap-2 hover:bg-surface-container-low p-1 pr-3 rounded-full transition-colors border border-transparent hover:border-outline-variant">
           <img
             alt="User Avatar"
             className="w-8 h-8 rounded-full object-cover bg-surface-container shadow-level-1"
             src="https://i.pravatar.cc/150?img=68"
           />
           <span className="font-label-md text-label-md text-primary">Alex</span>
-          <span className="material-symbols-outlined text-[18px] text-on-surface-variant">
-            expand_more
-          </span>
-        </button>
+        </Button>
       </div>
     </header>
   );

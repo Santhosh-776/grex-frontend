@@ -147,22 +147,22 @@ export function AuthCard({ initialMode }: AuthCardProps) {
 
       {/* State-Driven Tabs */}
       <div className="flex border-b border-outline-variant mb-lg relative">
-        <button
+        <Button variant="unstyled" size="none"
           type="button"
           onClick={() => handleTabChange("login")}
           className={`flex-1 pb-sm font-sans text-label-md text-center cursor-pointer transition-colors duration-200 relative z-10 ${mode === "login" ? "text-primary font-semibold" : "text-on-surface-variant hover:text-primary"
             }`}
         >
           Sign In
-        </button>
-        <button
+        </Button>
+        <Button variant="unstyled" size="none"
           type="button"
           onClick={() => handleTabChange("signup")}
           className={`flex-1 pb-sm font-sans text-label-md text-center cursor-pointer transition-colors duration-200 relative z-10 ${mode === "signup" ? "text-primary font-semibold" : "text-on-surface-variant hover:text-primary"
             }`}
         >
           Create Account
-        </button>
+        </Button>
         {/* Sliding Indicator Bar */}
         <div
           className="absolute bottom-0 h-[2px] bg-primary transition-all duration-300 ease-in-out"

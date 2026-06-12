@@ -1,6 +1,7 @@
 import { WorkspaceFile } from "@/types";
 
 import { useDeleteFile, useShareFile } from "@/hooks/use-files";
+import { Button } from "@/components/ui/button";
 
 interface TeamFilesTableProps {
   files: WorkspaceFile[];
@@ -142,20 +143,20 @@ export function TeamFilesTable({ files, teamId }: TeamFilesTableProps) {
               </div>
 
               <div className="col-span-1 flex justify-end gap-1">
-                <button 
+                <Button variant="unstyled" size="none" 
                   onClick={(e) => handleShare(e, file.id)}
                   className="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-surface-container-highest cursor-pointer"
                   title="Share"
                 >
                   <span className="material-symbols-outlined text-sm">share</span>
-                </button>
-                <button 
+                </Button>
+                <Button variant="unstyled" size="none" 
                   onClick={(e) => handleDelete(e, file.id)}
                   className="text-on-surface-variant hover:text-error opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-surface-container-highest cursor-pointer"
                   title="Delete"
                 >
                   <span className="material-symbols-outlined text-sm">delete</span>
-                </button>
+                </Button>
               </div>
             </div>
           );
