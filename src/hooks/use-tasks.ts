@@ -1,10 +1,36 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { getTasksByTeamId, updateTaskStatus, TaskStatus } from "@/services/mock/tasks";
+import { taskApi, CreateTaskPayload } from "@/services/api/task";
+import { Task, TaskStatus } from "@/types";
 
 export function useTasks(teamId: string) {
   return useQuery({
     queryKey: ["tasks", teamId],
-    queryFn: () => getTasksByTeamId(teamId),
+    queryFn: () => taskApi.getTasks(teamId),
+  });
+}
+
+export function useCreateTask(teamId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: CreateTaskPayload) => taskApi.createTask(teamId, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks", teamId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", "overview"] });
+    },
+  });
+}
+
+export function useUpdateTask(teamId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ taskId, payload }: { taskId: string; payload: Partial<CreateTaskPayload> }) =>
+      taskApi.updateTask(teamId, taskId, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks", teamId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", "overview"] });
+    },
   });
 }
 
@@ -13,17 +39,17 @@ export function useUpdateTaskStatus(teamId: string) {
 
   return useMutation({
     mutationFn: ({ taskId, status }: { taskId: string; status: TaskStatus }) =>
-      updateTaskStatus(taskId, status),
+      taskApi.updateTaskStatus(teamId, taskId, status),
     onMutate: async ({ taskId, status }) => {
       // Cancel any outgoing refetches so they don't overwrite our optimistic update
       await queryClient.cancelQueries({ queryKey: ["tasks", teamId] });
 
       // Snapshot the previous value
-      const previousTasks = queryClient.getQueryData<any[]>(["tasks", teamId]);
+      const previousTasks = queryClient.getQueryData<Task[]>(["tasks", teamId]);
 
       // Optimistically update to the new value
       if (previousTasks) {
-        queryClient.setQueryData(
+        queryClient.setQueryData<Task[]>(
           ["tasks", teamId],
           previousTasks.map((task) =>
             task.id === taskId ? { ...task, status } : task
@@ -42,6 +68,18 @@ export function useUpdateTaskStatus(teamId: string) {
     onSettled: () => {
       // Always refetch after error or success to ensure sync
       queryClient.invalidateQueries({ queryKey: ["tasks", teamId] });
+    },
+  });
+}
+
+export function useDeleteTask(teamId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (taskId: string) => taskApi.deleteTask(teamId, taskId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks", teamId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", "overview"] });
     },
   });
 }

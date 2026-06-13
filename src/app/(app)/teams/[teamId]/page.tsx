@@ -1,6 +1,6 @@
 "use client";
 
-import { use } from "react";
+import { use, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTeamDetails } from "@/hooks/use-teams";
 import { TeamBreadcrumbs } from "@/components/team-details/team-breadcrumbs";
@@ -15,12 +15,40 @@ import { TeamSettingsView } from "@/components/team-details/settings/team-settin
 import { TeamTasksView } from "@/components/team-details/tasks/team-tasks-view";
 import { TeamOverviewSkeleton } from "@/components/skeletons/team-overview-skeleton";
 import { useTeamRole } from "@/hooks/use-team-role";
+import { useSocket } from "@/context/socket-context";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: string }> }) {
   const { teamId } = use(params);
   const router = useRouter();
   const searchParams = useSearchParams();
   const activeTab = searchParams.get("tab") || "Overview";
+
+  const queryClient = useQueryClient();
+  const { joinTeam, leaveTeam, isConnected, socket } = useSocket();
+
+  useEffect(() => {
+    joinTeam(teamId);
+    return () => {
+      leaveTeam(teamId);
+    };
+  }, [teamId, isConnected]);
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleMembersChange = (data: any) => {
+      console.log("WebSocket event [members:changed]:", data);
+      queryClient.invalidateQueries({ queryKey: ["teams", teamId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", "overview"] });
+    };
+
+    socket.on("members:changed", handleMembersChange);
+
+    return () => {
+      socket.off("members:changed", handleMembersChange);
+    };
+  }, [socket, teamId, queryClient]);
 
   const setActiveTab = (tab: string) => {
     router.push(`?tab=${tab}`, { scroll: false });

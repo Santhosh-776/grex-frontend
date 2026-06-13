@@ -1,8 +1,13 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { useTasks } from "@/hooks/use-tasks";
 import { KanbanColumn } from "./kanban-column";
 import { Button } from "@/components/ui/button";
+import { TaskModal } from "./task-modal";
+import { Task, TaskStatus } from "@/types";
+import { useSocket } from "@/context/socket-context";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface TeamTasksViewProps {
   teamId: string;
@@ -10,6 +15,29 @@ interface TeamTasksViewProps {
 
 export function TeamTasksView({ teamId }: TeamTasksViewProps) {
   const { data: tasks, isLoading, isError } = useTasks(teamId);
+  const queryClient = useQueryClient();
+  const { socket } = useSocket();
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleTaskChange = (data: any) => {
+      console.log("WebSocket event [task:changed]:", data);
+      queryClient.invalidateQueries({ queryKey: ["tasks", teamId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", "overview"] });
+    };
+
+    socket.on("task:changed", handleTaskChange);
+
+    return () => {
+      socket.off("task:changed", handleTaskChange);
+    };
+  }, [socket, teamId, queryClient]);
+
+  // Modal State
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedTask, setSelectedTask] = useState<Task | undefined>(undefined);
+  const [initialStatus, setInitialStatus] = useState<TaskStatus | undefined>(undefined);
 
   if (isLoading) {
     return (
@@ -34,13 +62,35 @@ export function TeamTasksView({ teamId }: TeamTasksViewProps) {
   const reviewTasks = tasks.filter((t) => t.status === "review");
   const doneTasks = tasks.filter((t) => t.status === "done");
 
+  const handleCreateTaskClick = () => {
+    setSelectedTask(undefined);
+    setInitialStatus(undefined);
+    setIsModalOpen(true);
+  };
+
+  const handleColumnAddTaskClick = (status: TaskStatus) => {
+    setSelectedTask(undefined);
+    setInitialStatus(status);
+    setIsModalOpen(true);
+  };
+
+  const handleEditTaskClick = (task: Task) => {
+    setSelectedTask(task);
+    setIsModalOpen(true);
+  };
+
   return (
     <div className="flex flex-col min-h-[500px]">
       {/* Board Header & Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter mb-lg shrink-0">
         <div>
           <h2 className="font-headline-lg text-headline-lg text-primary">Kanban Board</h2>
-          <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage active tasks and workflow.</p>
+          <div className="flex items-center gap-1.5 text-on-surface-variant mt-1">
+            <span className="material-symbols-outlined text-[16px] text-secondary">info</span>
+            <p className="font-body-sm text-body-sm">
+              Drag and drop task cards between columns, or use the card menu options to edit/delete.
+            </p>
+          </div>
         </div>
         <div className="flex items-center gap-sm">
           {/* Search */}
@@ -58,7 +108,12 @@ export function TeamTasksView({ teamId }: TeamTasksViewProps) {
             Filter
           </Button>
           {/* New Task CTA */}
-          <Button variant="default" size="none" className="flex items-center gap-2 px-4 py-2">
+          <Button
+            variant="default"
+            size="none"
+            onClick={handleCreateTaskClick}
+            className="flex items-center gap-2 px-4 py-2 hover:bg-on-primary-fixed-variant transition-all rounded-lg"
+          >
             <span className="material-symbols-outlined text-[18px]">add</span>
             New Task
           </Button>
@@ -67,11 +122,54 @@ export function TeamTasksView({ teamId }: TeamTasksViewProps) {
 
       {/* Kanban Board Container (Scrollable) */}
       <div className="flex-1 flex gap-gutter overflow-x-auto kanban-scroll pb-md items-start">
-        <KanbanColumn title="To Do" tasks={todoTasks} colorClass="bg-outline" />
-        <KanbanColumn title="In Progress" tasks={inProgressTasks} colorClass="bg-secondary" />
-        <KanbanColumn title="Review" tasks={reviewTasks} colorClass="bg-primary-fixed-dim" />
-        <KanbanColumn title="Done" tasks={doneTasks} colorClass="text-secondary" icon="check_circle" isDoneColumn />
+        <KanbanColumn
+          title="To Do"
+          status="todo"
+          teamId={teamId}
+          tasks={todoTasks}
+          colorClass="bg-outline"
+          onAddTaskClick={() => handleColumnAddTaskClick("todo")}
+          onEditTaskClick={handleEditTaskClick}
+        />
+        <KanbanColumn
+          title="In Progress"
+          status="in_progress"
+          teamId={teamId}
+          tasks={inProgressTasks}
+          colorClass="bg-secondary"
+          onAddTaskClick={() => handleColumnAddTaskClick("in_progress")}
+          onEditTaskClick={handleEditTaskClick}
+        />
+        <KanbanColumn
+          title="Review"
+          status="review"
+          teamId={teamId}
+          tasks={reviewTasks}
+          colorClass="bg-primary-fixed-dim"
+          onAddTaskClick={() => handleColumnAddTaskClick("review")}
+          onEditTaskClick={handleEditTaskClick}
+        />
+        <KanbanColumn
+          title="Done"
+          status="done"
+          teamId={teamId}
+          tasks={doneTasks}
+          colorClass="text-secondary"
+          icon="check_circle"
+          isDoneColumn
+          onAddTaskClick={() => handleColumnAddTaskClick("done")}
+          onEditTaskClick={handleEditTaskClick}
+        />
       </div>
+
+      {/* Task Creation / Edit Modal */}
+      <TaskModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        teamId={teamId}
+        task={selectedTask}
+        initialStatus={initialStatus}
+      />
     </div>
   );
 }

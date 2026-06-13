@@ -2,13 +2,10 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { teamApi } from "@/services/api/team";
 
 export function usePeople(teamId: string) {
-  // We can just use the team details query, but to keep the signature similar:
   return useQuery({
-    queryKey: ["people", teamId],
-    queryFn: async () => {
-      const team = await teamApi.getTeamDetails(teamId);
-      return team.members || [];
-    },
+    queryKey: ["teams", teamId],
+    queryFn: () => teamApi.getTeamDetails(teamId),
+    select: (team) => team.members || [],
   });
 }
 

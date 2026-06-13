@@ -13,7 +13,7 @@ export default function TeamsPage() {
     <>
       <TeamsHeader onCreateTeamClick={() => setIsCreateModalOpen(true)} />
       <TeamsFilter />
-      <TeamsGrid />
+      <TeamsGrid onCreateTeamClick={() => setIsCreateModalOpen(true)} />
       
       {/* Portalled/Fixed Modal */}
       <CreateTeamModal 

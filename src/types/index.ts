@@ -1,12 +1,8 @@
 // Core Enums
 export type Role = "ADMIN" | "MEMBER" | "OWNER" | "VIEWER";
 
-export enum TaskStatus {
-  TODO = "TODO",
-  IN_PROGRESS = "IN_PROGRESS",
-  COMPLETED = "COMPLETED",
-  OVERDUE = "OVERDUE",
-}
+export type TaskStatus = "todo" | "in_progress" | "review" | "done";
+export type TaskPriority = "High" | "Med" | "Low";
 
 export enum MeetingStatus {
   SCHEDULED = "SCHEDULED",
@@ -69,6 +65,11 @@ export interface CreateTeamPayload {
   description?: string;
 }
 
+export interface TaskAssignee {
+  initials: string;
+  avatarUrl?: string;
+}
+
 export interface Task {
   id: string;
   teamId: string;
@@ -77,6 +78,11 @@ export interface Task {
   dueDate: string;
   userId: string;
   status: TaskStatus;
+  priority: TaskPriority;
+  date?: string;
+  assignee?: TaskAssignee;
+  attachmentsCount?: number;
+  commentsCount?: number;
   
   // Relations
   team?: Team;
