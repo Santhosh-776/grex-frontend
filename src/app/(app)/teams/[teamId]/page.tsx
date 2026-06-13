@@ -1,7 +1,7 @@
 "use client";
 
 import { use } from "react";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTeamDetails } from "@/hooks/use-teams";
 import { TeamBreadcrumbs } from "@/components/team-details/team-breadcrumbs";
 import { TeamHeader } from "@/components/team-details/team-header";
@@ -14,13 +14,21 @@ import { TeamPeopleView } from "@/components/team-details/people/team-people-vie
 import { TeamSettingsView } from "@/components/team-details/settings/team-settings-view";
 import { TeamTasksView } from "@/components/team-details/tasks/team-tasks-view";
 import { TeamOverviewSkeleton } from "@/components/skeletons/team-overview-skeleton";
+import { useTeamRole } from "@/hooks/use-team-role";
 
 export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: string }> }) {
-  // Unwrap the params Promise using React.use()
   const { teamId } = use(params);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const activeTab = searchParams.get("tab") || "Overview";
+
+  const setActiveTab = (tab: string) => {
+    router.push(`?tab=${tab}`, { scroll: false });
+  };
 
   const { data: team, isLoading, isError } = useTeamDetails(teamId);
-  const [activeTab, setActiveTab] = useState("Overview");
+  const { canManageSettings } = useTeamRole(teamId);
+
 
   if (isError) {
     return (
@@ -42,13 +50,13 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
         </div>
       ) : activeTab === "Overview" ? (
         <TeamHeader
-          icon={team.icon || "group"}
+          icon="group"
           name={team.name}
-          description={team.shortDescription || team.description || ""}
+          description={team.description || ""}
         />
       ) : null}
 
-      <TeamTabs activeTab={activeTab} onTabChange={setActiveTab} />
+      <TeamTabs teamId={teamId} activeTab={activeTab} onTabChange={setActiveTab} />
 
       {activeTab === "Overview" && (
         <>
@@ -58,9 +66,9 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-md">
               {/* Left Column (Description & Files) */}
               <div className="col-span-1 lg:col-span-8 flex flex-col gap-md">
-                <TeamAbout description={team.description || ""} tags={team.tags} />
+                <TeamAbout description={team.description || ""} tags={team.tags || []} />
                 <TeamFiles
-                  files={team.recentFiles}
+                  files={team.recentFiles || []}
                   onViewAll={() => setActiveTab("Files")}
                 />
               </div>
@@ -68,9 +76,11 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
               {/* Right Column (Team Members) */}
               <div className="col-span-1 lg:col-span-4">
                 <TeamMembers
+                  teamId={teamId}
                   totalCount={team._count?.members || 0}
-                  members={team.members}
+                  members={team.members || []}
                   onViewAll={() => setActiveTab("People")}
+                  onInvite={() => setActiveTab("People")}
                 />
               </div>
             </div>
@@ -90,18 +100,10 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
         <TeamPeopleView teamId={teamId} />
       )}
 
-      {activeTab === "Settings" && (
-        <>
-
-          <TeamSettingsView teamId={teamId} />
-        </>
+      {activeTab === "Settings" && canManageSettings && (
+        <TeamSettingsView teamId={teamId} />
       )}
 
-      {activeTab !== "Overview" && activeTab !== "Files" && activeTab !== "People" && activeTab !== "Settings" && activeTab !== "Tasks" && (
-        <div className="py-xl text-center border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant font-body-lg">
-          {activeTab} features coming soon!
-        </div>
-      )}
     </>
   );
 }

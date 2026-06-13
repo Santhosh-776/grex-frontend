@@ -49,11 +49,11 @@ export function TeamFilesToolbar({ teamId, searchQuery, onSearchChange }: TeamFi
           <span className="material-symbols-outlined text-[20px]">create_new_folder</span>
           <span>New Folder</span>
         </Button>
-        
-        <Button variant="unstyled" size="none" 
+
+        <Button variant="default" size="none"
           onClick={handleUploadClick}
           disabled={uploadMutation.isPending}
-          className="flex-1 sm:flex-none px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 shadow-sm transition-opacity flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+          className="flex-1 sm:flex-none px-4 py-2  rounded-lg font-label-md  flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
         >
           <span className="material-symbols-outlined text-[20px]">
             {uploadMutation.isPending ? "hourglass_empty" : "upload"}
@@ -62,11 +62,11 @@ export function TeamFilesToolbar({ teamId, searchQuery, onSearchChange }: TeamFi
         </Button>
 
         {/* Hidden File Picker */}
-        <input 
-          type="file" 
-          ref={fileInputRef} 
-          onChange={handleFileChange} 
-          className="hidden" 
+        <input
+          type="file"
+          ref={fileInputRef}
+          onChange={handleFileChange}
+          className="hidden"
         />
       </div>
     </div>

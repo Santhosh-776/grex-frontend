@@ -32,7 +32,7 @@ export function WorkspaceWrapper({
 
         {/* Scrollable Canvas area for the specific route's page.tsx */}
         <main className={cn("flex-1 overflow-y-auto mt-16 bg-surface", !isChat && "p-margin-desktop pb-xl")}>
-          <div className={cn("mx-auto flex flex-col gap-md h-full", !isChat && "max-w-[1400px]")}>
+          <div className={cn("mx-auto flex flex-col gap-md", !isChat && "max-w-[1400px]")}>
             {children}
           </div>
         </main>

@@ -35,7 +35,7 @@ export function TeamTasksView({ teamId }: TeamTasksViewProps) {
   const doneTasks = tasks.filter((t) => t.status === "done");
 
   return (
-    <div className="flex flex-col h-[calc(100vh-250px)]">
+    <div className="flex flex-col min-h-[500px]">
       {/* Board Header & Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter mb-lg shrink-0">
         <div>
@@ -58,7 +58,7 @@ export function TeamTasksView({ teamId }: TeamTasksViewProps) {
             Filter
           </Button>
           {/* New Task CTA */}
-          <Button variant="unstyled" size="none" className="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-md">
+          <Button variant="default" size="none" className="flex items-center gap-2 px-4 py-2">
             <span className="material-symbols-outlined text-[18px]">add</span>
             New Task
           </Button>

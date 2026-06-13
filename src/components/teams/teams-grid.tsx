@@ -2,9 +2,11 @@
 
 import { useTeams } from "@/hooks/use-teams";
 import { TeamCard } from "./team-card";
+import { useAuth } from "@/hooks/use-auth";
 
 export function TeamsGrid() {
   const { data: teams, isLoading, isError } = useTeams();
+  const { user } = useAuth();
 
   if (isLoading) {
     return (
@@ -28,12 +30,15 @@ export function TeamsGrid() {
           icon="group"
           title={team.name}
           description={team.description || "No description available."}
-          isPrivate={false} // Would come from data in real app
-          members={[{ id: team.userId, avatarUrl: "https://i.pravatar.cc/150?img=11" }]} // Mocking member avatars
-          totalMembersCount={team._count?.members || 1}
-          activeTasks={team._count?.tasks || 0}
+          isPrivate={false} // Currently not supported in backend
+          members={(team.members || []).map(m => ({ 
+            id: m.userId, 
+            avatarUrl: m.user?.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.user?.name || "User")}&background=random`
+          }))}
+          totalMembersCount={team.members?.length || 1}
+          activeTasks={0} // Real tasks count would require a separate query or backend adjustment
           actionText="View Details"
-          actionIcon={team.userId === "currentUser" ? "arrow_forward" : "group_add"}
+          actionIcon={team.createdBy === user?.id ? "arrow_forward" : "group"}
           href={`/teams/${team.id}`}
         />
       ))}

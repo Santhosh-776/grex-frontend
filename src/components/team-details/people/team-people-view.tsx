@@ -1,8 +1,9 @@
+"use client";
+
 import { useState } from "react";
 import { usePeople } from "@/hooks/use-people";
 import { TeamPeopleToolbar } from "./team-people-toolbar";
 import { TeamPeopleGrid } from "./team-people-grid";
-
 import { TeamPeopleSkeleton } from "@/components/skeletons/team-people-skeleton";
 
 interface TeamPeopleViewProps {
@@ -25,24 +26,19 @@ export function TeamPeopleView({ teamId }: TeamPeopleViewProps) {
     );
   }
 
-  // Filter members locally
-  const filteredMembers = members.filter(m => 
-    m.user?.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+  const filteredMembers = members.filter(m =>
+    m.user?.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     m.user?.jobTitle?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
     <div className="flex flex-col w-full">
-      <TeamPeopleToolbar 
+      <TeamPeopleToolbar
         teamId={teamId}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
       />
-      
-      <TeamPeopleGrid 
-        members={filteredMembers} 
-        teamId={teamId} 
-      />
+      <TeamPeopleGrid members={filteredMembers} teamId={teamId} />
     </div>
   );
 }

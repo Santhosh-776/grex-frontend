@@ -20,7 +20,7 @@ export function SideNavBar() {
   const pathname = usePathname();
   const router = useRouter();
   const { sidebarOpen, toggleSidebar } = useWorkspaceStore();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
 
   const handleLogout = async () => {
     try {
@@ -98,18 +98,35 @@ export function SideNavBar() {
         })}
       </div>
 
-      <button
-        onClick={handleLogout}
-        className={cn(
-          "text-on-tertiary-container hover:text-error py-2 hover:bg-surface-container-highest transition-colors rounded-lg flex items-center cursor-pointer overflow-hidden whitespace-nowrap text-left",
-          sidebarOpen ? "px-4 gap-sm" : "px-0 justify-center"
+      <div className="mt-auto flex flex-col gap-xs px-2 mb-sm">
+        {user && (
+          <div className={cn("flex items-center gap-sm p-2 rounded-lg bg-tertiary-container text-on-tertiary-container", sidebarOpen ? "" : "justify-center")}>
+            <img
+              src={user.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=random`}
+              alt={user.name}
+              className="w-8 h-8 rounded-full border border-tertiary-fixed/30 object-cover shrink-0"
+            />
+            {sidebarOpen && (
+              <div className="flex flex-col overflow-hidden">
+                <span className="font-label-sm text-label-sm truncate font-semibold">{user.name}</span>
+                <span className="font-body-sm text-body-sm opacity-80 truncate text-[11px]">{user.email}</span>
+              </div>
+            )}
+          </div>
         )}
-      >
-        <span className="material-symbols-outlined" data-icon="logout">
-          logout
-        </span>
-        {sidebarOpen && <span>Logout</span>}
-      </button>
+        <button
+          onClick={handleLogout}
+          className={cn(
+            "text-on-tertiary-container hover:text-error py-2 hover:bg-surface-container-highest transition-colors rounded-lg flex items-center cursor-pointer overflow-hidden whitespace-nowrap text-left",
+            sidebarOpen ? "px-4 gap-sm" : "px-0 justify-center"
+          )}
+        >
+          <span className="material-symbols-outlined" data-icon="logout">
+            logout
+          </span>
+          {sidebarOpen && <span>Logout</span>}
+        </button>
+      </div>
 
       {/* Footer Links */}
       <div className="px-2 flex flex-col gap-xs border-t border-tertiary-container pt-sm">

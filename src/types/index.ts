@@ -1,10 +1,5 @@
 // Core Enums
-export enum Role {
-  OWNER = "OWNER",
-  ADMIN = "ADMIN",
-  MEMBER = "MEMBER",
-  VIEWER = "VIEWER",
-}
+export type Role = "ADMIN" | "MEMBER" | "OWNER" | "VIEWER";
 
 export enum TaskStatus {
   TODO = "TODO",
@@ -57,21 +52,21 @@ export interface Team {
   id: string;
   name: string;
   description: string | null;
-  shortDescription?: string | null;
-  icon?: string | null;
-  userId: string;
   createdAt: string;
-  
-  // Relations
-  createdBy?: User;
-  members?: TeamMember[];
-  tasks?: Task[];
-  
-  // Computed fields (often returned by API)
+  updatedAt: string;
+  createdBy: string;
+  tags?: string[];
+  recentFiles?: any[];
   _count?: {
     members: number;
     tasks: number;
   };
+  members?: TeamMember[];
+}
+
+export interface CreateTeamPayload {
+  name: string;
+  description?: string;
 }
 
 export interface Task {

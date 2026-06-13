@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,11 +19,14 @@ export function AuthCard({ initialMode }: AuthCardProps) {
 
   const { user, login, register, isLoggingIn, isRegistering } = useAuth();
 
+  const searchParams = useSearchParams();
+  const returnTo = searchParams?.get("returnTo") || "/dashboard";
+
   useEffect(() => {
     if (user) {
-      router.replace("/dashboard");
+      router.replace(returnTo);
     }
-  }, [user, router]);
+  }, [user, router, returnTo]);
 
   // Field values
   const [firstName, setFirstName] = useState("");
@@ -149,10 +152,10 @@ export function AuthCard({ initialMode }: AuthCardProps) {
         // If it doesn't, we can automatically attempt login or redirect to login mode.
         // Let's attempt automatic login here:
         await login({ email: email.trim(), password });
-        router.push("/dashboard");
+        router.push(returnTo);
       } else {
         await login({ email: email.trim(), password, rememberMe });
-        router.push("/dashboard");
+        router.push(returnTo);
       }
     } catch (error: any) {
       const errorMsg = error.response?.data?.message || "Authentication failed. Please try again.";

@@ -9,7 +9,7 @@ interface KanbanColumnProps {
   title: string;
   tasks: Task[];
   colorClass: string;
-  icon?: string; // e.g., 'check_circle' for Done
+  icon?: string;
   isDoneColumn?: boolean;
 }
 

@@ -1,19 +1,25 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { useTeamRole } from "@/hooks/use-team-role";
 
 interface TeamTabsProps {
+  teamId: string;
   activeTab: string;
   onTabChange: (tab: string) => void;
 }
 
-const TABS = ["Overview", "Tasks", "Files", "People", "Settings"];
+const ALL_TABS = ["Overview", "Tasks", "Files", "People", "Settings"];
 
-export function TeamTabs({ activeTab, onTabChange }: TeamTabsProps) {
+export function TeamTabs({ teamId, activeTab, onTabChange }: TeamTabsProps) {
+  const { canManageSettings } = useTeamRole(teamId);
+
+  // Hide Settings tab for members who can't manage settings
+  const tabs = ALL_TABS.filter(tab => tab !== "Settings" || canManageSettings);
+
   return (
     <div className="flex border-b border-outline-variant mb-lg gap-lg overflow-x-auto no-scrollbar">
-      {TABS.map((tab) => {
+      {tabs.map((tab) => {
         const isActive = activeTab === tab;
         return (
           <button

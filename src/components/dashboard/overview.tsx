@@ -3,21 +3,22 @@
 import { useDashboardStats } from "@/hooks/use-dashboard";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/use-auth";
+import { DashboardOverviewSkeleton } from "@/components/ui/skeletons/dashboard-overview-skeleton";
 
 export function DashboardOverview() {
   const { data: stats, isLoading, isError } = useDashboardStats();
+  const { user } = useAuth();
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-      </div>
-    );
+    return <DashboardOverviewSkeleton />;
   }
 
   if (isError || !stats) {
     return <div className="text-error">Failed to load dashboard statistics.</div>;
   }
+
+  const firstName = user?.name?.split(" ")[0] || "there";
 
   return (
     <>
@@ -25,7 +26,7 @@ export function DashboardOverview() {
       <div className="flex flex-col md:flex-row justify-between items-end gap-md">
         <div>
           <h1 className="font-display-lg text-display-lg text-primary tracking-tight">
-            Good Morning, Alex.
+            Good Morning, {firstName}.
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant mt-2">
             Here is what's happening across your workspace today.
@@ -56,36 +57,32 @@ export function DashboardOverview() {
           </div>
           <div className="my-lg">
             <div className="text-[64px] leading-none font-bold text-primary tracking-tighter">
-              {stats.activeTasks}
+              {stats.activeTeamsCount}
             </div>
             <p className="font-body-sm text-body-sm text-secondary mt-1 flex items-center gap-1">
               <span className="material-symbols-outlined text-[16px]">
                 trending_up
               </span>
-              +2 this month
+              Joined recently
             </p>
           </div>
           <div className="flex gap-2 mt-auto">
             {/* Team Avatars */}
             <div className="flex -space-x-2">
-              <img
-                alt="Team Avatar 1"
-                className="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover"
-                src="https://i.pravatar.cc/150?img=33"
-              />
-              <img
-                alt="Team Avatar 2"
-                className="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover"
-                src="https://i.pravatar.cc/150?img=47"
-              />
-              <img
-                alt="Team Avatar 3"
-                className="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover"
-                src="https://i.pravatar.cc/150?img=12"
-              />
-              <div className="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant z-10">
-                +9
-              </div>
+              {stats.recentTeams.map((team) => (
+                <img
+                  key={team.id}
+                  alt={team.name}
+                  title={team.name}
+                  className="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover"
+                  src={`https://ui-avatars.com/api/?name=${encodeURIComponent(team.name)}&background=random`}
+                />
+              ))}
+              {stats.activeTeamsCount > stats.recentTeams.length && (
+                <div className="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant z-10">
+                  +{stats.activeTeamsCount - stats.recentTeams.length}
+                </div>
+              )}
             </div>
             <Link href="/teams" className="ml-auto text-primary font-label-md text-label-md hover:underline">
               View all
@@ -104,50 +101,32 @@ export function DashboardOverview() {
             </Button>
           </div>
           <div className="flex-1 flex flex-col gap-2">
-            {/* Task Item */}
-            <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F4F6F1] transition-colors border-b border-surface-container last:border-0 cursor-pointer group">
-              <div className="mt-0.5 w-5 h-5 rounded border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors"></div>
-              <div className="flex-1">
-                <div className="font-label-md text-label-md text-primary">
-                  Finalize Q3 Marketing Strategy
-                </div>
-                <div className="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-                  Marketing Team
-                </div>
+            {stats.tasksDueToday.length === 0 ? (
+              <div className="text-body-sm text-on-surface-variant italic py-4 text-center">
+                No tasks due soon. Relax!
               </div>
-              <span className="bg-error-container text-on-error-container px-2 py-0.5 rounded font-label-sm text-label-sm">
-                High
-              </span>
-            </div>
-
-            {/* Task Item */}
-            <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F4F6F1] transition-colors border-b border-surface-container last:border-0 cursor-pointer group">
-              <div className="mt-0.5 w-5 h-5 rounded border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors"></div>
-              <div className="flex-1">
-                <div className="font-label-md text-label-md text-primary">
-                  Review Design System Updates
+            ) : (
+              stats.tasksDueToday.map((task) => (
+                <div key={task.id} className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F4F6F1] transition-colors border-b border-surface-container last:border-0 cursor-pointer group">
+                  <div className="mt-0.5 w-5 h-5 rounded border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors"></div>
+                  <div className="flex-1">
+                    <div className="font-label-md text-label-md text-primary">
+                      {task.title}
+                    </div>
+                    <div className="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                      {task.teamName}
+                    </div>
+                  </div>
+                  <span className={`px-2 py-0.5 rounded font-label-sm text-label-sm ${
+                    task.priority === "HIGH" ? "bg-error-container text-on-error-container" :
+                    task.priority === "MEDIUM" ? "bg-surface-container-high text-on-surface-variant" :
+                    "bg-secondary-container text-on-secondary-container"
+                  }`}>
+                    {task.priority === "HIGH" ? "High" : task.priority === "MEDIUM" ? "Medium" : "Low"}
+                  </span>
                 </div>
-                <div className="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-                  Product Design
-                </div>
-              </div>
-              <span className="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded font-label-sm text-label-sm">
-                Medium
-              </span>
-            </div>
-
-            {/* Task Item */}
-            <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F4F6F1] transition-colors border-b border-surface-container last:border-0 cursor-pointer group">
-              <div className="mt-0.5 w-5 h-5 rounded border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors"></div>
-              <div className="flex-1">
-                <div className="font-label-md text-label-md text-primary">
-                  Client Onboarding Call Preparation
-                </div>
-                <div className="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-                  Sales
-                </div>
-              </div>
-            </div>
+              ))
+            )}
           </div>
         </div>
 

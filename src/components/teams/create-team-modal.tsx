@@ -14,7 +14,7 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
   const [isPrivate, setIsPrivate] = useState(true);
   const [teamName, setTeamName] = useState("");
   const [description, setDescription] = useState("");
-  
+
   const createTeamMutation = useCreateTeam();
 
   const handleCreate = () => {
@@ -37,18 +37,18 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div 
+      <div
         className="absolute inset-0 bg-primary-container/20 backdrop-blur-[8px]"
         onClick={onClose}
       />
 
       {/* Modal Container */}
       <div className="relative bg-surface-container-lowest w-full max-w-2xl rounded-xl shadow-[0_4px_24px_rgba(26,48,43,0.08)] border border-surface-variant flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 z-10">
-        
+
         {/* Header */}
         <div className="px-md py-sm border-b border-surface-variant flex items-center justify-between bg-surface-bright">
           <h2 className="font-headline-md text-headline-md text-on-surface">Create New Team</h2>
-          <Button variant="unstyled" size="none" 
+          <Button variant="unstyled" size="none"
             onClick={onClose}
             className="text-on-surface-variant hover:text-on-surface transition-colors p-2 rounded-full hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"
           >
@@ -63,13 +63,13 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
             <label className="font-label-md text-label-md text-on-surface block" htmlFor="team-name">
               Team Name <span className="text-error">*</span>
             </label>
-            <input 
-              id="team-name" 
-              type="text" 
+            <input
+              id="team-name"
+              type="text"
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
               placeholder="e.g. Product Design, Q3 Marketing"
-              className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow" 
+              className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow"
             />
           </div>
 
@@ -78,9 +78,9 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
             <label className="font-label-md text-label-md text-on-surface block" htmlFor="team-desc">
               Description
             </label>
-            <textarea 
-              id="team-desc" 
-              rows={3} 
+            <textarea
+              id="team-desc"
+              rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="What is this team working on?"
@@ -98,26 +98,26 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
                 {isPrivate ? "Private Team" : "Public Team"}
               </span>
               <span className="font-body-sm text-body-sm text-on-surface-variant">
-                {isPrivate 
-                  ? "Only invited members can view or join this team." 
+                {isPrivate
+                  ? "Only invited members can view or join this team."
                   : "Anyone in the organization can view and join."}
               </span>
             </div>
-            
+
             {/* Tailwind Custom Toggle */}
-            <Button variant="unstyled" size="none" 
+            <Button variant="unstyled" size="none"
               type="button"
               onClick={() => setIsPrivate(!isPrivate)}
               className={cn(
-                "relative inline-flex h-6 w-12 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
-                isPrivate ? "bg-[#1a302b]" : "bg-gray-300"
+                "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors",
+                isPrivate ? "bg-primary" : "bg-on-primary-container"
               )}
             >
-              <span 
+              <span
                 className={cn(
-                  "inline-block h-5 w-5 transform rounded-full bg-white transition-transform border-2 border-transparent",
-                  isPrivate ? "translate-x-[1.5rem]" : "translate-x-0.5"
-                )} 
+                  "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow ring-0 transition duration-200 ease-in-out",
+                  isPrivate ? "translate-x-[10px]" : "translate-x-[-18px]"
+                )}
               />
             </Button>
           </div>
@@ -131,14 +131,14 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
               <span className="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">
                 search
               </span>
-              <input 
-                id="invite-search" 
-                type="text" 
+              <input
+                id="invite-search"
+                type="text"
                 placeholder="Search by name or email address..."
-                className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-sm py-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow" 
+                className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-sm py-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow"
               />
             </div>
-            
+
             {/* Suggested Members */}
             <div className="flex flex-wrap gap-2 mt-2">
               <Button variant="unstyled" size="none" type="button" className="flex items-center gap-2 bg-surface-container-high hover:bg-surface-variant border border-surface-variant rounded-full py-1 px-3 transition-colors group">
@@ -157,14 +157,14 @@ export function CreateTeamModal({ isOpen, onClose }: CreateTeamModalProps) {
 
         {/* Footer Actions */}
         <div className="px-md py-sm border-t border-surface-variant bg-surface-container-low flex justify-end gap-sm">
-          <Button variant="unstyled" size="none" 
+          <Button variant="unstyled" size="none"
             onClick={onClose}
             disabled={createTeamMutation.isPending}
             className="px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-colors focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50"
           >
             Cancel
           </Button>
-          <Button variant="unstyled" size="none" 
+          <Button variant="unstyled" size="none"
             onClick={handleCreate}
             disabled={!teamName.trim() || createTeamMutation.isPending}
             className="px-4 py-2 rounded-lg font-label-md text-label-md bg-primary text-on-primary hover:bg-on-tertiary-fixed-variant transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm flex items-center gap-2 disabled:opacity-50"

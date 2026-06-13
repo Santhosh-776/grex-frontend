@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from "react";
-import { TeamMember, Role } from "@/types";
+import { TeamMember } from "@/types";
 import { useRemoveMember, useUpdateMemberRole } from "@/hooks/use-people";
 import { Button } from "@/components/ui/button";
+
+type Role = "ADMIN" | "MEMBER" | "OWNER" | "VIEWER";
 
 interface TeamPeopleCardProps {
   member: TeamMember;
@@ -48,17 +50,17 @@ export function TeamPeopleCard({ member, teamId }: TeamPeopleCardProps) {
   };
 
   const roleStyles: Record<Role, string> = {
-    [Role.ADMIN]: "bg-secondary-container text-on-secondary-container",
-    [Role.MEMBER]: "bg-surface-container text-on-surface-variant",
-    [Role.VIEWER]: "bg-surface-container text-on-surface-variant",
-    [Role.OWNER]: "bg-primary-container text-primary-fixed",
+    "ADMIN": "bg-secondary-container text-on-secondary-container",
+    "MEMBER": "bg-surface-container text-on-surface-variant",
+    "VIEWER": "bg-surface-container text-on-surface-variant",
+    "OWNER": "bg-primary-container text-primary-fixed",
   };
 
   const roleIcons: Record<Role, string | null> = {
-    [Role.ADMIN]: "admin_panel_settings",
-    [Role.MEMBER]: null,
-    [Role.VIEWER]: "visibility",
-    [Role.OWNER]: "stars",
+    "ADMIN": "admin_panel_settings",
+    "MEMBER": null,
+    "VIEWER": "visibility",
+    "OWNER": "stars",
   };
 
   const user = member.user;
@@ -93,9 +95,9 @@ export function TeamPeopleCard({ member, teamId }: TeamPeopleCardProps) {
           {isMenuOpen && (
             <div className="absolute right-0 top-full mt-1 w-48 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-level-2 py-1 z-10 flex flex-col text-body-sm font-body-sm">
               <div className="px-3 py-1 text-xs text-on-surface-variant font-bold uppercase tracking-wider">Change Role</div>
-              <Button variant="unstyled" size="none" onClick={() => handleRoleChange(Role.ADMIN)} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Admin</Button>
-              <Button variant="unstyled" size="none" onClick={() => handleRoleChange(Role.MEMBER)} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Member</Button>
-              <Button variant="unstyled" size="none" onClick={() => handleRoleChange(Role.VIEWER)} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Viewer</Button>
+              <Button variant="unstyled" size="none" onClick={() => handleRoleChange("ADMIN")} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Admin</Button>
+              <Button variant="unstyled" size="none" onClick={() => handleRoleChange("MEMBER")} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Member</Button>
+              <Button variant="unstyled" size="none" onClick={() => handleRoleChange("VIEWER")} className="px-4 py-2 text-left hover:bg-surface-container-low text-on-surface transition-colors">Make Viewer</Button>
               <div className="h-px bg-outline-variant my-1"></div>
               <Button variant="unstyled" size="none" onClick={handleRemove} className="px-4 py-2 text-left hover:bg-error-container text-error transition-colors flex items-center justify-between">
                 Remove <span className="material-symbols-outlined text-[16px]">person_remove</span>
