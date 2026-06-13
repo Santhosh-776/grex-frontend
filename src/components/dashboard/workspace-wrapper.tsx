@@ -5,12 +5,16 @@ import { TopNavBar } from "@/components/dashboard/top-navbar";
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
 import { cn } from "@/lib/utils";
 
-export default function ChatLayout({
+import { usePathname } from "next/navigation";
+
+export function WorkspaceWrapper({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const sidebarOpen = useWorkspaceStore((state) => state.sidebarOpen);
+  const pathname = usePathname();
+  const isChat = pathname.startsWith("/chat");
 
   return (
     <div className="bg-surface text-on-surface font-body-md text-body-md antialiased overflow-hidden flex h-screen">
@@ -26,10 +30,11 @@ export default function ChatLayout({
       >
         <TopNavBar />
 
-        {/* Full-bleed Canvas area for Chat interface */}
-        {/* We use mt-16 to offset the fixed TopNavBar, but no other padding to allow the chat interface to be edge-to-edge */}
-        <main className="flex-1 overflow-hidden mt-16 flex bg-background">
-          {children}
+        {/* Scrollable Canvas area for the specific route's page.tsx */}
+        <main className={cn("flex-1 overflow-y-auto mt-16 bg-surface", !isChat && "p-margin-desktop pb-xl")}>
+          <div className={cn("mx-auto flex flex-col gap-md h-full", !isChat && "max-w-[1400px]")}>
+            {children}
+          </div>
         </main>
       </div>
     </div>

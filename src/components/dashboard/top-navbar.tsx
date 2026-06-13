@@ -1,14 +1,23 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
 import { useNotifications } from "@/hooks/use-notifications";
+import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 export function TopNavBar() {
   const { sidebarOpen, toggleNotifications } = useWorkspaceStore();
   const { data: notifications } = useNotifications();
+  const { user } = useAuth();
   const hasUnread = notifications?.some((n) => !n.isRead);
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <header
@@ -47,7 +56,7 @@ export function TopNavBar() {
           >
             notifications
           </span>
-          {hasUnread && (
+          {mounted && hasUnread && (
             <span className="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
           )}
         </Button>
@@ -58,9 +67,9 @@ export function TopNavBar() {
           <img
             alt="User Avatar"
             className="w-8 h-8 rounded-full object-cover bg-surface-container shadow-level-1"
-            src="https://i.pravatar.cc/150?img=68"
+            src={mounted && user?.profileImage ? user.profileImage : "https://i.pravatar.cc/150?img=68"}
           />
-          <span className="font-label-md text-label-md text-primary">Alex</span>
+          <span className="font-label-md text-label-md text-primary">{mounted && user?.name ? user.name.split(' ')[0] : "Guest"}</span>
         </Button>
       </div>
     </header>

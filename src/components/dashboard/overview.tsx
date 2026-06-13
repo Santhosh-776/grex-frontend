@@ -38,15 +38,7 @@ export function DashboardOverview() {
             </span>
             New Team
           </Link>
-          <Button variant="unstyled" size="none" 
-            onClick={() => alert("New Task feature coming soon!")}
-            className="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg shadow-level-2 hover:bg-tertiary transition-colors flex items-center gap-2"
-          >
-            <span className="material-symbols-outlined text-[18px]">
-              add_task
-            </span>
-            New Task
-          </Button>
+
         </div>
       </div>
 

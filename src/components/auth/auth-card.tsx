@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import { useAuth } from "@/hooks/use-auth";
+
 interface AuthCardProps {
   initialMode: "login" | "signup";
 }
@@ -15,12 +17,22 @@ export function AuthCard({ initialMode }: AuthCardProps) {
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">(initialMode);
 
+  const { user, login, register, isLoggingIn, isRegistering } = useAuth();
+
+  useEffect(() => {
+    if (user) {
+      router.replace("/dashboard");
+    }
+  }, [user, router]);
+
   // Field values
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+
+  const loading = isLoggingIn || isRegistering;
 
   // Validation states
   const [errors, setErrors] = useState<{
@@ -28,6 +40,7 @@ export function AuthCard({ initialMode }: AuthCardProps) {
     lastName?: string;
     email?: string;
     password?: string;
+    submit?: string;
   }>({});
   const [touched, setTouched] = useState<{
     firstName?: boolean;
@@ -104,8 +117,9 @@ export function AuthCard({ initialMode }: AuthCardProps) {
     window.history.pushState(null, "", newUrl);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
+    setErrors((prev) => ({ ...prev, submit: undefined }));
 
     // Mark all relevant fields as touched
     const newTouched = mode === "signup"
@@ -123,12 +137,27 @@ export function AuthCard({ initialMode }: AuthCardProps) {
       return;
     }
 
-    setLoading(true);
-    // Simulate register or login action
-    setTimeout(() => {
-      setLoading(false);
-      router.push("/app");
-    }, 1000);
+    try {
+      if (mode === "signup") {
+        await register({
+          name: `${firstName.trim()} ${lastName.trim()}`,
+          email: email.trim(),
+          password,
+        });
+
+        // Backend register doesn't automatically login or set cookie by default in standard flows.
+        // If it doesn't, we can automatically attempt login or redirect to login mode.
+        // Let's attempt automatic login here:
+        await login({ email: email.trim(), password });
+        router.push("/dashboard");
+      } else {
+        await login({ email: email.trim(), password, rememberMe });
+        router.push("/dashboard");
+      }
+    } catch (error: any) {
+      const errorMsg = error.response?.data?.message || "Authentication failed. Please try again.";
+      setErrors((prev) => ({ ...prev, submit: errorMsg }));
+    }
   };
 
   return (
@@ -172,6 +201,12 @@ export function AuthCard({ initialMode }: AuthCardProps) {
           }}
         />
       </div>
+
+      {errors.submit && (
+        <div className="mb-md p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-body-sm font-medium animate-in fade-in">
+          {errors.submit}
+        </div>
+      )}
 
       {/* Main Authentication Form */}
       <form onSubmit={handleSubmit} className="space-y-md" noValidate>
@@ -217,9 +252,10 @@ export function AuthCard({ initialMode }: AuthCardProps) {
               onChange={(e) => handleChange("lastName", e.target.value)}
               onBlur={(e) => handleBlur("lastName", e.target.value)}
               tabIndex={mode === "signup" ? 0 : -1}
-              className={`w-full h-11 px-sm rounded-lg border bg-surface-container-lowest text-on-surface placeholder:text-outline focus-visible:ring-2 text-body-sm shadow-sm transition-all duration-200 ${touched.lastName && errors.lastName
-                ? "border-destructive focus-visible:ring-destructive focus-visible:border-destructive"
-                : "border-outline-variant focus-visible:ring-primary focus-visible:border-primary"
+              className={`w-full h-11 px-sm rounded-lg border bg-surface-container-lowest text-on-surface placeholder:text-outline focus-visible:ring-2 text-body-sm shadow-sm transition-all duration-200 
+                ${touched.lastName && errors.lastName
+                  ? "border-destructive focus-visible:ring-destructive focus-visible:border-destructive"
+                  : "border-outline-variant focus-visible:ring-primary focus-visible:border-primary"
                 }`}
             />
             {touched.lastName && errors.lastName && (
@@ -242,9 +278,10 @@ export function AuthCard({ initialMode }: AuthCardProps) {
             value={email}
             onChange={(e) => handleChange("email", e.target.value)}
             onBlur={(e) => handleBlur("email", e.target.value)}
-            className={`w-full h-11 px-sm rounded-lg border bg-surface-container-lowest text-on-surface placeholder:text-outline focus-visible:ring-2 text-body-sm shadow-sm transition-all duration-200 ${touched.email && errors.email
-              ? "border-destructive focus-visible:ring-destructive focus-visible:border-destructive"
-              : "border-outline-variant focus-visible:ring-primary focus-visible:border-primary"
+            className={`w-full h-11 px-sm rounded-lg border bg-surface-container-lowest text-on-surface placeholder:text-outline focus-visible:ring-2 text-body-sm shadow-sm transition-all duration-200 
+              ${touched.email && errors.email
+                ? "border-destructive focus-visible:ring-destructive focus-visible:border-destructive"
+                : "border-outline-variant focus-visible:ring-primary focus-visible:border-primary"
               }`}
           />
           {touched.email && errors.email && (
@@ -262,7 +299,7 @@ export function AuthCard({ initialMode }: AuthCardProps) {
             </Label>
             {mode === "login" && (
               <Link
-                href="#"
+                href="/forgot-password"
                 className="text-label-sm text-secondary hover:text-primary transition-colors font-sans"
               >
                 Forgot password?
@@ -276,9 +313,10 @@ export function AuthCard({ initialMode }: AuthCardProps) {
             value={password}
             onChange={(e) => handleChange("password", e.target.value)}
             onBlur={(e) => handleBlur("password", e.target.value)}
-            className={`w-full h-11 px-sm rounded-lg border bg-surface-container-lowest text-on-surface placeholder:text-outline focus-visible:ring-2 text-body-sm shadow-sm transition-all duration-200 ${touched.password && errors.password
-              ? "border-destructive focus-visible:ring-destructive focus-visible:border-destructive"
-              : "border-outline-variant focus-visible:ring-primary focus-visible:border-primary"
+            className={`w-full h-11 px-sm rounded-lg border bg-surface-container-lowest text-on-surface placeholder:text-outline focus-visible:ring-2 text-body-sm shadow-sm transition-all duration-200 
+              ${touched.password && errors.password
+                ? "border-destructive focus-visible:ring-destructive focus-visible:border-destructive"
+                : "border-outline-variant focus-visible:ring-primary focus-visible:border-primary"
               }`}
           />
           {touched.password && errors.password ? (
@@ -303,6 +341,8 @@ export function AuthCard({ initialMode }: AuthCardProps) {
             <input
               id="remember"
               type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
               className="w-4 h-4 rounded text-primary border-outline-variant focus:ring-primary bg-surface-container-lowest cursor-pointer"
             />
             <Label
@@ -368,7 +408,7 @@ export function AuthCard({ initialMode }: AuthCardProps) {
       <div className="space-y-sm">
         <Button
           variant="outline"
-          onClick={() => router.push("/app")}
+          onClick={() => window.location.replace("http://localhost:3001/api/v1/auth/google")}
           className="w-full h-11 flex items-center justify-center gap-sm border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors shadow-sm cursor-pointer"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -393,7 +433,7 @@ export function AuthCard({ initialMode }: AuthCardProps) {
         </Button>
         <Button
           variant="outline"
-          onClick={() => router.push("/app")}
+          onClick={() => window.location.replace("http://localhost:3001/api/v1/auth/github")}
           className="w-full h-11 flex items-center justify-center gap-sm border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors shadow-sm cursor-pointer"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

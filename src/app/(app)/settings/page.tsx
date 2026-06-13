@@ -21,10 +21,10 @@ export default function SettingsPage() {
 
         {/* Form Actions (Sticky Bottom or Just Bottom) */}
         <div className="flex items-center justify-end gap-md pt-lg border-t border-outline-variant">
-          <Button variant="unstyled" size="none" className="px-6 py-2.5 text-on-surface-variant hover:bg-surface-container-low rounded-lg font-label-md text-label-md transition-colors focus:ring-2 focus:ring-primary focus:outline-none" type="button">
+          <Button variant="unstyled" size="none" className="px-6 py-2.5 text-on-surface-variant hover:bg-surface-container-low rounded-lg  text-label-md transition-colors focus:ring-2 focus:ring-primary focus:outline-none" type="button">
             Cancel
           </Button>
-          <Button variant="unstyled" size="none" className="px-6 py-2.5 bg-primary text-on-primary hover:bg-primary/90 rounded-lg font-label-md text-label-md transition-all shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:outline-none" type="submit">
+          <Button variant="default" size="none" className="px-6 py-2.5 rounded-lg font-label-md transition-all shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:outline-none" type="submit">
             Save Changes
           </Button>
         </div>

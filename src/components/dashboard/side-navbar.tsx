@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
+import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -17,7 +18,18 @@ const navItems = [
 
 export function SideNavBar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { sidebarOpen, toggleSidebar } = useWorkspaceStore();
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      router.push("/login");
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
+  };
 
   return (
     <nav
@@ -86,16 +98,18 @@ export function SideNavBar() {
         })}
       </div>
 
-      {/* CTA
-      <div className={cn("mt-auto mb-md flex justify-center", sidebarOpen ? "px-gutter" : "px-2")}>
-        <Button variant="unstyled" size="none" className={cn(
-          "bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed transition-colors py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap overflow-hidden",
-          sidebarOpen ? "w-full" : "w-10 px-0"
-        )}>
-          <span className="material-symbols-outlined text-[18px]">add</span>
-          {sidebarOpen && "New Project"}
-        </Button>
-      </div> */}
+      <button
+        onClick={handleLogout}
+        className={cn(
+          "text-on-tertiary-container hover:text-error py-2 hover:bg-surface-container-highest transition-colors rounded-lg flex items-center cursor-pointer overflow-hidden whitespace-nowrap text-left",
+          sidebarOpen ? "px-4 gap-sm" : "px-0 justify-center"
+        )}
+      >
+        <span className="material-symbols-outlined" data-icon="logout">
+          logout
+        </span>
+        {sidebarOpen && <span>Logout</span>}
+      </button>
 
       {/* Footer Links */}
       <div className="px-2 flex flex-col gap-xs border-t border-tertiary-container pt-sm">
@@ -123,6 +137,7 @@ export function SideNavBar() {
           </span>
           {sidebarOpen && <span>Support</span>}
         </Link>
+
       </div>
     </nav>
   );

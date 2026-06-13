@@ -1,7 +1,6 @@
 "use client";
 
 import { use } from "react";
-import { ChatSidebar } from "@/components/chat/chat-sidebar";
 import { ChatArea } from "@/components/chat/chat-area";
 import { ChatDetails } from "@/components/chat/chat-details";
 
@@ -10,7 +9,6 @@ export default function ChatActiveChannelPage({ params }: { params: Promise<{ ch
 
   return (
     <>
-      <ChatSidebar />
       <ChatArea channelId={channelId} />
       <ChatDetails channelId={channelId} />
     </>
