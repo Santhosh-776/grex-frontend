@@ -31,8 +31,14 @@ export function WorkspaceWrapper({
         <TopNavBar />
 
         {/* Scrollable Canvas area for the specific route's page.tsx */}
-        <main className={cn("flex-1 overflow-y-auto mt-16 bg-surface", !isChat && "p-margin-desktop pb-xl")}>
-          <div className={cn("mx-auto flex flex-col gap-md", !isChat && "max-w-[1400px]")}>
+        <main className={cn(
+          "flex-1 bg-surface",
+          isChat ? "overflow-hidden flex flex-col h-[calc(100vh-64px)] mt-16" : "overflow-y-auto mt-16 p-margin-desktop pb-xl"
+        )}>
+          <div className={cn(
+            "flex flex-col",
+            isChat ? "h-full w-full flex-1 min-h-0" : "mx-auto gap-md max-w-[1400px]"
+          )}>
             {children}
           </div>
         </main>

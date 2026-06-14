@@ -64,11 +64,19 @@ export function TopNavBar() {
         <div className="h-8 w-px bg-outline-variant mx-1"></div>
 
         <Button variant="unstyled" size="none" className="flex items-center gap-2 hover:bg-surface-container-low p-1 pr-3 rounded-full transition-colors border border-transparent hover:border-outline-variant">
-          <img
-            alt="User Avatar"
-            className="w-8 h-8 rounded-full object-cover bg-surface-container shadow-level-1"
-            src={mounted && user?.profileImage ? user.profileImage : "https://i.pravatar.cc/150?img=68"}
-          />
+          <div className="relative w-8 h-8">
+            {mounted && user?.profileImage ? (
+              <img
+                alt="User Avatar"
+                className="w-full h-full rounded-full object-cover"
+                src={user.profileImage}
+              />
+            ) : (
+              <span className="material-symbols-outlined text-[24px] text-on-surface-variant w-full h-full flex items-center justify-center bg-surface-container rounded-full">
+                account_circle
+              </span>
+            )}
+          </div>
           <span className="font-label-md text-label-md text-primary">{mounted && user?.name ? user.name.split(' ')[0] : "Guest"}</span>
         </Button>
       </div>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
 export function ProfileInfoCard() {
@@ -11,14 +10,8 @@ export function ProfileInfoCard() {
       
       {/* Avatar Upload */}
       <div className="flex items-center gap-md">
-        <div className="w-24 h-24 rounded-full overflow-hidden border border-outline-variant bg-surface-container flex-shrink-0">
-          <Image 
-            alt="Current Profile Photo" 
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSuhNJBUXGbMVrkM3OFtKS5b0vFdQNT8zputr2kNFBDC0SJBArdAxMkuZqgbULWZnSf3RgGAlebhWLdYNsbbDnj4T4iR6Du5MCfIRILNl0L3UB4HQlOLK1vdeM3smL5WGfxBObV6sngAWUd0dcgzhDqmWinj30Q1use9JLlhoMZEKq-l0KE7ee05DEgqbcbbr4ZxSvWBKL-yJG6o3ycrlhjh91kYnETzGEq46xs-Nmr2y9A6YZTbE4YxSix62pkq8xZmGVgkJrbRNg" 
-            width={96} 
-            height={96} 
-            className="w-full h-full object-cover" 
-          />
+        <div className="w-24 h-24 rounded-full overflow-hidden border border-outline-variant bg-surface-container flex items-center justify-center flex-shrink-0 text-on-surface-variant">
+          <span className="material-symbols-outlined text-[48px]">account_circle</span>
         </div>
         <div className="space-y-sm">
           <div className="flex gap-sm">

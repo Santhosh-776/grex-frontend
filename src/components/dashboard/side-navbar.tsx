@@ -101,11 +101,19 @@ export function SideNavBar() {
       <div className="mt-auto flex flex-col gap-xs px-2 mb-sm">
         {user && (
           <div className={cn("flex items-center gap-sm p-2 rounded-lg bg-tertiary-container text-on-tertiary-container", sidebarOpen ? "" : "justify-center")}>
-            <img
-              src={user.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=random`}
-              alt={user.name}
-              className="w-8 h-8 rounded-full border border-tertiary-fixed/30 object-cover shrink-0"
-            />
+            <div className="relative w-8 h-8 shrink-0">
+              {user.profileImage ? (
+                <img
+                  src={user.profileImage}
+                  alt={user.name}
+                  className="w-full h-full rounded-full border border-tertiary-fixed/30 object-cover"
+                />
+              ) : (
+                <span className="material-symbols-outlined text-[24px] w-full h-full flex items-center justify-center bg-surface-container rounded-full text-on-surface-variant">
+                  account_circle
+                </span>
+              )}
+            </div>
             {sidebarOpen && (
               <div className="flex flex-col overflow-hidden">
                 <span className="font-label-sm text-label-sm truncate font-semibold">{user.name}</span>

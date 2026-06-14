@@ -5,8 +5,8 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 // Mock Users for Owners
 const mockUsers: Record<string, User> = {
   u1: { id: "u1", name: "Sarah Y.", email: "sarah@example.com", profileImage: null, createdAt: "", updatedAt: "" },
-  u2: { id: "u2", name: "Mike K.", email: "mike@example.com", profileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuCS3Ar-gmPE8FAbySR6zW0Q8GYieks6Wy9wX4aAH9Q40egE6F8MoRjShzzpl_QSfmN1vM0Eqv0JsFmFXUz5r_CjBMMqv__7bLjs88Y97FT4NmMJvAzMnQdzYsgmzKwZXfbjfGr6BTr5EuYzPW6BLhmOQxdccJcLyykKA8JphoQK7DEF6JnwNgNvfCnMYLgRyvfCFbkafZ6WqM667bdZQORMkzsoj1XvMoiJgb-XVFF-zNNP7FW_oaIGdYBnlcKzbNSVfpbwrsYjBEfX", createdAt: "", updatedAt: "" },
-  u3: { id: "u3", name: "Elena R.", email: "elena@example.com", profileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuBFicGKJCzUxZzzhKZx6XuaTcENa1n4I68AbAjmIt4GzMf-GCqDIJ_nEJf7RW0z8W_JBUEpDurCb2JjPk5Mw8d65fbMztMRBb2UTPr_yaJRy94tk1W7PiCXZuCqoMykUjRgowQc1JsTm00qX9iAtuzsA82jO1lWQc5x3-p9YadSfLi2qEiF9H0OyhWOJCsRWZP6xW9cNXDPrGtNtHyyKCe_-TC1Hj2q8n3bdDBvUHoeHcGcxsS2XK4ZdFH_vRaK58-Brcksv3sbQcmt", createdAt: "", updatedAt: "" },
+  u2: { id: "u2", name: "Mike K.", email: "mike@example.com", profileImage: null, createdAt: "", updatedAt: "" },
+  u3: { id: "u3", name: "Elena R.", email: "elena@example.com", profileImage: null, createdAt: "", updatedAt: "" },
   u4: { id: "u4", name: "Tom R.", email: "tom@example.com", profileImage: null, createdAt: "", updatedAt: "" },
 };
 

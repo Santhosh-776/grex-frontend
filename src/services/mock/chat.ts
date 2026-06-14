@@ -20,6 +20,10 @@ export interface ChatMessage {
   channelId: string;
   userId: string;
   text: string;
+  sender?: {
+    name: string;
+    profileImage?: string;
+  };
   timestamp: string; // e.g. "9:41 AM"
   dateSeparator?: string; // e.g. "Today, Oct 24"
   attachment?: {
@@ -29,6 +33,16 @@ export interface ChatMessage {
   };
   repliesCount?: number;
   lastReplyTime?: string;
+  isPinned?: boolean;
+  replyTo?: {
+    id: string;
+    text: string;
+    senderName: string;
+  };
+  reactions?: {
+    emoji: string;
+    userIds: string[];
+  }[];
 }
 
 export interface ChatMember {
@@ -48,14 +62,14 @@ export const mockChannels: Channel[] = [
 ];
 
 export const mockDirectMessages: DirectMessage[] = [
-  { id: "dm1", userId: "u2", name: "Alex Chen", avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBC1UDkF5RHxP3KrGi1G-NmHPsM37g2Mhc8RDONUEWgENMPpgnSyqZZWilrtRiqJfJMpDYLy8qewWHUgeAodY-bTmmW45eVWlBQMvjOYbXZ-i1-05G9bR6OIisiwYM4F-grKVCt7NAdU7s6UCy2l0MPvjMzDoJFlzYgmja_38lCu3AqkVJh3bIrcKqph19uMBpolDqm3UsljUpBe4uWOXOM7k8b48mi7tJ_nOHf83XuQD2bs4593rTXV-9dE5ewJ_EcNHeyuNzVyPah", isOnline: true },
-  { id: "dm2", userId: "u3", name: "Sarah Miller", avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDwe9hQnWMLQh0PI68zmf5iEBAozkKfheHYJI9BMbd396d4lmbkjTZ61KpngcKNqLFt2krDkMgZ2z3jrGNSQUsyrxaQpwJEkk2Tr5QwljQ9cG4avEbJAZZwfXz5MwWm4DVMGXqY-3Y9cRJiqd1HfgPGTWWsrnwTNYs36UU7J5r8m4n-DpVvQKpYowSo4TG5qGxvvQSjcBETNNczBVW7WDlAy4PZPCbZkq3ktbxn3BCczBXiuQszLCVe80RWAhq8Imx4r76W_4FT1l1a", isOnline: false },
+  { id: "dm1", userId: "u2", name: "Alex Chen", isOnline: true },
+  { id: "dm2", userId: "u3", name: "Sarah Miller", isOnline: false },
 ];
 
 export const mockMembers: Record<string, ChatMember> = {
-  "u1": { id: "u1", name: "You", role: "Owner", avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhcU1E8CCeTbcc-7xI1ffhO9__eSarSVzamNzW1Z3JCxl9Y7V8KlT1xwPcAyNqswWl8v7yh7kmuqEHAKuK0X7JGF--cualCe7qu_e7TmxSAIWTMO6Sg1TFCSXLa1heWlp4jLNEEUc3j39UdG_ufTqOy244nfAsWA7uHGEdvkhETOgBN4DkIhyQihuNMYQbqwpMBjqDkBsKOLWh_6PKDfmXuJsKiHJxGkDPPlD6F1GmmPTtmODCb_-OstnKVZH_0soXQDX51PHQpVRk", isOnline: true },
-  "u2": { id: "u2", name: "Alex Chen", role: "UX Engineer (Offline)", avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBC1UDkF5RHxP3KrGi1G-NmHPsM37g2Mhc8RDONUEWgENMPpgnSyqZZWilrtRiqJfJMpDYLy8qewWHUgeAodY-bTmmW45eVWlBQMvjOYbXZ-i1-05G9bR6OIisiwYM4F-grKVCt7NAdU7s6UCy2l0MPvjMzDoJFlzYgmja_38lCu3AqkVJh3bIrcKqph19uMBpolDqm3UsljUpBe4uWOXOM7k8b48mi7tJ_nOHf83XuQD2bs4593rTXV-9dE5ewJ_EcNHeyuNzVyPah", isOnline: false },
-  "u3": { id: "u3", name: "Sarah Miller", role: "Design Lead", avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDwe9hQnWMLQh0PI68zmf5iEBAozkKfheHYJI9BMbd396d4lmbkjTZ61KpngcKNqLFt2krDkMgZ2z3jrGNSQUsyrxaQpwJEkk2Tr5QwljQ9cG4avEbJAZZwfXz5MwWm4DVMGXqY-3Y9cRJiqd1HfgPGTWWsrnwTNYs36UU7J5r8m4n-DpVvQKpYowSo4TG5qGxvvQSjcBETNNczBVW7WDlAy4PZPCbZkq3ktbxn3BCczBXiuQszLCVe80RWAhq8Imx4r76W_4FT1l1a", isOnline: true },
+  "u1": { id: "u1", name: "You", role: "Owner", isOnline: true },
+  "u2": { id: "u2", name: "Alex Chen", role: "UX Engineer (Offline)", isOnline: false },
+  "u3": { id: "u3", name: "Sarah Miller", role: "Design Lead", isOnline: true },
 };
 
 export const mockMessages: ChatMessage[] = [

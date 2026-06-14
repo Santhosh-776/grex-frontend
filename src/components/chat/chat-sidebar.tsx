@@ -3,17 +3,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useChannels, useDirectMessages } from "@/hooks/use-chat";
+import { useDirectMessages } from "@/hooks/use-chat";
+import { useTeams } from "@/hooks/use-teams";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 export function ChatSidebar() {
   const pathname = usePathname();
-  const { data: channels, isLoading: channelsLoading } = useChannels();
+  const { data: teams, isLoading: teamsLoading } = useTeams();
   const { data: dms, isLoading: dmsLoading } = useDirectMessages();
 
-  // Extract active channelId from URL if present
-  const activeChannelId = pathname.split("/chat/")[1];
+  // Extract active teamId from URL if present
+  const activeTeamIdFromUrl = pathname.split("/chat/")[1];
 
   return (
     <aside className="w-64 bg-surface-container-lowest border-r border-outline-variant flex-shrink-0 hidden lg:flex flex-col h-full">
@@ -21,18 +22,18 @@ export function ChatSidebar() {
       <div className="p-4 border-b border-outline-variant">
         <h3 className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Channels</h3>
         <div className="space-y-1">
-          {channelsLoading ? (
+          {teamsLoading ? (
             <div className="animate-pulse space-y-2">
               <div className="h-6 bg-surface-container-high rounded w-3/4"></div>
               <div className="h-6 bg-surface-container-high rounded w-5/6"></div>
             </div>
           ) : (
-            channels?.map((channel) => {
-              const isActive = activeChannelId === channel.id;
+            teams?.map((team) => {
+              const isActive = activeTeamIdFromUrl === team.id;
               return (
                 <Link
-                  key={channel.id}
-                  href={`/chat/${channel.id}`}
+                  key={team.id}
+                  href={`/chat/${team.id}`}
                   className={cn(
                     "flex items-center justify-between px-2 py-1.5 rounded-md group transition-colors",
                     isActive
@@ -40,17 +41,12 @@ export function ChatSidebar() {
                       : "text-on-surface-variant hover:bg-surface-container-low"
                   )}
                 >
-                  <div className="flex items-center gap-xs font-body-sm text-body-sm">
-                    <span className={cn("material-symbols-outlined text-sm", !isActive && "opacity-70")}>
-                      {channel.type === "private" ? "lock" : "tag"}
+                  <div className="flex items-center gap-xs font-body-sm text-body-sm truncate pr-2">
+                    <span className={cn("material-symbols-outlined text-sm flex-shrink-0", !isActive && "opacity-70")}>
+                      tag
                     </span>
-                    {channel.name}
+                    <span className="truncate">{team.name}'s chat</span>
                   </div>
-                  {!!channel.unreadCount && (
-                    <span className="bg-primary-container text-on-primary-container text-[10px] px-1.5 rounded-full font-label-sm">
-                      {channel.unreadCount}
-                    </span>
-                  )}
                 </Link>
               );
             })

@@ -13,7 +13,7 @@ import { TeamFilesView } from "@/components/team-details/files/team-files-view";
 import { TeamPeopleView } from "@/components/team-details/people/team-people-view";
 import { TeamSettingsView } from "@/components/team-details/settings/team-settings-view";
 import { TeamTasksView } from "@/components/team-details/tasks/team-tasks-view";
-import { TeamOverviewSkeleton } from "@/components/skeletons/team-overview-skeleton";
+import { TeamOverviewSkeleton } from "@/components/ui/skeletons/team-overview-skeleton";
 import { useTeamRole } from "@/hooks/use-team-role";
 import { useSocket } from "@/context/socket-context";
 import { useQueryClient } from "@tanstack/react-query";

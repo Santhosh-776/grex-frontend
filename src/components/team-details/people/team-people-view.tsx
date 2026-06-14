@@ -4,7 +4,7 @@ import { useState } from "react";
 import { usePeople } from "@/hooks/use-people";
 import { TeamPeopleToolbar } from "./team-people-toolbar";
 import { TeamPeopleGrid } from "./team-people-grid";
-import { TeamPeopleSkeleton } from "@/components/skeletons/team-people-skeleton";
+import { TeamPeopleSkeleton } from "@/components/ui/skeletons/team-people-skeleton";
 
 interface TeamPeopleViewProps {
   teamId: string;

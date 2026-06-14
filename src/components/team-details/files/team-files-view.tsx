@@ -3,7 +3,7 @@ import { useFiles } from "@/hooks/use-files";
 import { TeamFilesToolbar } from "./team-files-toolbar";
 import { TeamFilesTable } from "./team-files-table";
 import { TeamFilesPagination } from "./team-files-pagination";
-import { TeamFilesSkeleton } from "@/components/skeletons/team-files-skeleton";
+import { TeamFilesSkeleton } from "@/components/ui/skeletons/team-files-skeleton";
 
 interface TeamFilesViewProps {
   teamId: string;
@@ -33,7 +33,7 @@ export function TeamFilesView({ teamId }: TeamFilesViewProps) {
 
   return (
     <div className="w-full bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm min-h-[500px] flex flex-col">
-      <TeamFilesToolbar 
+      <TeamFilesToolbar
         teamId={teamId}
         searchQuery={searchQuery}
         onSearchChange={(q) => {
@@ -41,12 +41,12 @@ export function TeamFilesView({ teamId }: TeamFilesViewProps) {
           setCurrentPage(1); // Reset to page 1 on search
         }}
       />
-      
+
       <div className="flex-1">
         <TeamFilesTable files={paginatedFiles} teamId={teamId} />
       </div>
 
-      <TeamFilesPagination 
+      <TeamFilesPagination
         totalFiles={filteredFiles.length}
         currentPage={currentPage}
         pageSize={pageSize}
