@@ -16,12 +16,14 @@ export interface BackendMessage {
     content: string;
     createdAt: string;
     isPinned?: boolean;
+    isAiResponse?: boolean;
     replyTo?: {
         id: string;
         content: string;
         sender?: { id: string; name: string; };
     };
     reactions?: { emoji: string; userId: string; }[];
+    reads?: { userId: string }[];
     sender?: {
         id: string;
         name: string;
@@ -50,12 +52,14 @@ export function mapMessageFromBackend(beMessage: BackendMessage): ChatMessage {
         text: beMessage.content,
         timestamp: formatMessageTime(beMessage.createdAt),
         isPinned: beMessage.isPinned,
+        isAiResponse: beMessage.isAiResponse,
         replyTo: beMessage.replyTo ? {
             id: beMessage.replyTo.id,
             text: beMessage.replyTo.content,
             senderName: beMessage.replyTo.sender?.name || "User",
         } : undefined,
         reactions: reactions.length > 0 ? reactions : undefined,
+        readByUserIds: beMessage.reads?.map(r => r.userId) || [],
         sender: beMessage.sender ? {
             name: beMessage.sender.name,
             profileImage: beMessage.sender.profileImage,
@@ -143,5 +147,15 @@ export const chatApi = {
             { emoji }
         );
         return mapMessageFromBackend(data.data);
+    },
+
+    markMessagesRead: async (
+        teamId: string,
+        channelId: string
+    ): Promise<{ count: number; messageIds: string[] }> => {
+        const { data } = await apiClient.post<{ data: any }>(
+            `/teams/${teamId}/channels/${channelId}/messages/read`
+        );
+        return data.data;
     },
 };

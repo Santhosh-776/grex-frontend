@@ -34,6 +34,7 @@ export interface ChatMessage {
   repliesCount?: number;
   lastReplyTime?: string;
   isPinned?: boolean;
+  isAiResponse?: boolean;
   replyTo?: {
     id: string;
     text: string;
@@ -43,6 +44,7 @@ export interface ChatMessage {
     emoji: string;
     userIds: string[];
   }[];
+  readByUserIds?: string[];
 }
 
 export interface ChatMember {

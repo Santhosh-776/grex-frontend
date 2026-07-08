@@ -1,23 +1,21 @@
-import { WorkspaceFile } from "@/types";
-
-import { useDeleteFile, useShareFile } from "@/hooks/use-files";
+import { TeamFile } from "@/services/api/files";
+import { useDeleteFile, useToggleKnowledgeBase } from "@/hooks/use-files";
 import { Button } from "@/components/ui/button";
 
 interface TeamFilesTableProps {
-  files: WorkspaceFile[];
+  files: TeamFile[];
   teamId: string;
 }
 
 export function TeamFilesTable({ files, teamId }: TeamFilesTableProps) {
   const deleteMutation = useDeleteFile(teamId);
-  const shareMutation = useShareFile();
+  const toggleKbMutation = useToggleKnowledgeBase(teamId);
 
-  const handleFileClick = (file: WorkspaceFile) => {
-    // If it's a mocked object URL from local upload, we can open it directly.
+  const handleFileClick = (file: TeamFile) => {
     if (file.url && file.url !== "#") {
       window.open(file.url, "_blank");
     } else {
-      alert(`Opening ${file.name} (Preview not available for mock data)`);
+      alert(`Opening ${file.name}`);
     }
   };
 
@@ -28,14 +26,12 @@ export function TeamFilesTable({ files, teamId }: TeamFilesTableProps) {
     }
   };
 
-  const handleShare = (e: React.MouseEvent, fileId: string) => {
+  const handleToggleKb = (e: React.MouseEvent, fileId: string) => {
     e.stopPropagation();
-    shareMutation.mutate(fileId);
-    alert("File share link copied to clipboard! (Mocked)");
+    toggleKbMutation.mutate(fileId);
   };
 
-  // Helper to format bytes
-  const formatSize = (bytes?: number) => {
+  const formatSize = (bytes: number) => {
     if (bytes === undefined || bytes === null) return "--";
     if (bytes === 0) return "0 Bytes";
     const k = 1024;
@@ -44,23 +40,38 @@ export function TeamFilesTable({ files, teamId }: TeamFilesTableProps) {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
   };
 
-  // Helper to get file icon and styling based on type
-  const getFileIconInfo = (type: WorkspaceFile["type"], url?: string) => {
-    switch (type) {
-      case "folder":
-        return { icon: "folder", className: "text-secondary", isImage: false };
-      case "image":
-        return { icon: "image", className: "text-primary", isImage: true, url };
-      case "document":
-        return { icon: "description", className: "text-surface-tint", isImage: false };
-      case "spreadsheet":
-        return { icon: "table_chart", className: "text-secondary", isImage: false };
-      default:
-        return { icon: "insert_drive_file", className: "text-outline", isImage: false };
+  const formatDate = (dateString: string) => {
+    try {
+      const date = new Date(dateString);
+      return date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    } catch {
+      return "unknown";
     }
   };
 
-  const getInitials = (name: string) => {
+  const getFileIconInfo = (type: string, url: string) => {
+    const lowerType = type.toLowerCase();
+    if (lowerType.startsWith("image/") || ["png", "jpg", "jpeg", "webp", "gif"].some(ext => lowerType.includes(ext))) {
+      return { icon: "image", className: "text-primary", isImage: true, url };
+    }
+    if (lowerType.includes("pdf")) {
+      return { icon: "picture_as_pdf", className: "text-error", isImage: false };
+    }
+    if (["doc", "docx", "text", "txt", "md"].some(ext => lowerType.includes(ext))) {
+      return { icon: "description", className: "text-surface-tint", isImage: false };
+    }
+    if (["xls", "xlsx", "csv"].some(ext => lowerType.includes(ext))) {
+      return { icon: "table_chart", className: "text-secondary", isImage: false };
+    }
+    return { icon: "insert_drive_file", className: "text-outline", isImage: false };
+  };
+
+  const getInitials = (name?: string) => {
+    if (!name) return "U";
     return name
       .split(" ")
       .map((n) => n[0])
@@ -83,10 +94,11 @@ export function TeamFilesTable({ files, teamId }: TeamFilesTableProps) {
       <div className="min-w-[800px]">
         {/* Table Header */}
         <div className="grid grid-cols-12 gap-4 px-md py-3 border-b border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
-          <div className="col-span-5">Name</div>
+          <div className="col-span-4">Name</div>
           <div className="col-span-2">Owner</div>
-          <div className="col-span-2">Last Modified</div>
-          <div className="col-span-2">Size</div>
+          <div className="col-span-2">Uploaded At</div>
+          <div className="col-span-1">Size</div>
+          <div className="col-span-2 text-center">AI Knowledge Base</div>
           <div className="col-span-1 text-right">Actions</div>
         </div>
 
@@ -100,7 +112,7 @@ export function TeamFilesTable({ files, teamId }: TeamFilesTableProps) {
               onClick={() => handleFileClick(file)}
               className="grid grid-cols-12 gap-4 px-md py-4 border-b border-surface-container-highest hover:bg-surface-container-low transition-colors items-center group cursor-pointer"
             >
-              <div className="col-span-5 flex items-center space-x-3">
+              <div className="col-span-4 flex items-center space-x-3">
                 {fileInfo.isImage && fileInfo.url && fileInfo.url !== "#" ? (
                   <div className="w-8 h-8 rounded border border-outline-variant overflow-hidden flex-shrink-0">
                     <img 
@@ -135,21 +147,31 @@ export function TeamFilesTable({ files, teamId }: TeamFilesTableProps) {
               </div>
 
               <div className="col-span-2 font-body-sm text-body-sm text-on-surface-variant">
-                {file.lastModified}
+                {formatDate(file.uploadedAt)}
               </div>
 
-              <div className="col-span-2 font-body-sm text-body-sm text-on-surface-variant">
+              <div className="col-span-1 font-body-sm text-body-sm text-on-surface-variant">
                 {formatSize(file.size)}
               </div>
 
-              <div className="col-span-1 flex justify-end gap-1">
-                <Button variant="unstyled" size="none" 
-                  onClick={(e) => handleShare(e, file.id)}
-                  className="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-surface-container-highest cursor-pointer"
-                  title="Share"
+              <div className="col-span-2 flex justify-center">
+                <button
+                  type="button"
+                  onClick={(e) => handleToggleKb(e, file.id)}
+                  className={`w-10 h-6 flex items-center rounded-full p-1 cursor-pointer transition-colors duration-200 ease-in-out ${
+                    file.addedToKnowledgeBase ? "bg-primary" : "bg-outline/50"
+                  }`}
+                  title={file.addedToKnowledgeBase ? "Remove from AI Knowledge Base" : "Add to AI Knowledge Base"}
                 >
-                  <span className="material-symbols-outlined text-sm">share</span>
-                </Button>
+                  <div
+                    className={`bg-on-primary w-4 h-4 rounded-full shadow-md transform transition-transform duration-200 ease-in-out ${
+                      file.addedToKnowledgeBase ? "translate-x-4" : "translate-x-0"
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <div className="col-span-1 flex justify-end">
                 <Button variant="unstyled" size="none" 
                   onClick={(e) => handleDelete(e, file.id)}
                   className="text-on-surface-variant hover:text-error opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-surface-container-highest cursor-pointer"

@@ -3,6 +3,7 @@
 import { use, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTeamDetails } from "@/hooks/use-teams";
+import { useFiles } from "@/hooks/use-files";
 import { TeamBreadcrumbs } from "@/components/team-details/team-breadcrumbs";
 import { TeamHeader } from "@/components/team-details/team-header";
 import { TeamTabs } from "@/components/team-details/team-tabs";
@@ -56,6 +57,20 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
 
   const { data: team, isLoading, isError } = useTeamDetails(teamId);
   const { canManageSettings } = useTeamRole(teamId);
+  const { data: files } = useFiles(teamId);
+
+  const recentFiles = files?.slice(0, 3).map(f => {
+    const isImage = f.type.toLowerCase().startsWith("image/") || ["png", "jpg", "jpeg", "webp"].some(ext => f.type.toLowerCase().includes(ext));
+    const icon = isImage ? "image" : f.type.toLowerCase().includes("pdf") ? "picture_as_pdf" : "description";
+    const color = isImage ? "bg-primary-container text-on-primary-container" : f.type.toLowerCase().includes("pdf") ? "bg-error-container text-on-error-container" : "bg-surface-container-high text-on-surface-variant";
+    return {
+      id: f.id,
+      name: f.name,
+      icon,
+      color,
+      metadata: `Uploaded by ${f.owner?.name.split(" ")[0] || "Member"}`
+    };
+  }) || [];
 
 
   if (isError) {
@@ -96,7 +111,7 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamId: 
               <div className="col-span-1 lg:col-span-8 flex flex-col gap-md">
                 <TeamAbout description={team.description || ""} tags={team.tags || []} />
                 <TeamFiles
-                  files={team.recentFiles || []}
+                  files={recentFiles}
                   onViewAll={() => setActiveTab("Files")}
                 />
               </div>

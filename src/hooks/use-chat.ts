@@ -137,26 +137,29 @@ export function useToggleReaction(teamId: string, channelId: string) {
         return old ? old.map(m => {
           if (m.id === messageId) {
             const reactions = m.reactions || [];
-            const existingReactionIndex = reactions.findIndex(r => r.emoji === emoji);
-            let newReactions = [...reactions];
-            
-            if (existingReactionIndex >= 0) {
-              const reaction = newReactions[existingReactionIndex];
-              const hasReacted = reaction.userIds.includes(userId);
-              if (hasReacted) {
-                const newUserIds = reaction.userIds.filter(id => id !== userId);
-                if (newUserIds.length === 0) {
-                  newReactions.splice(existingReactionIndex, 1);
-                } else {
-                  newReactions[existingReactionIndex] = { ...reaction, userIds: newUserIds };
-                }
+
+            // Find the user's current reaction (if any)
+            const currentReaction = reactions.find(r => r.userIds.includes(userId));
+            const isSameEmoji = currentReaction?.emoji === emoji;
+
+            // Step 1: Remove userId from ALL reactions
+            let newReactions = reactions
+              .map(r => ({ ...r, userIds: r.userIds.filter(id => id !== userId) }))
+              .filter(r => r.userIds.length > 0); // drop empty groups
+
+            // Step 2: Add userId to the new emoji group (unless toggling the same one off)
+            if (!isSameEmoji) {
+              const targetIndex = newReactions.findIndex(r => r.emoji === emoji);
+              if (targetIndex >= 0) {
+                newReactions[targetIndex] = {
+                  ...newReactions[targetIndex],
+                  userIds: [...newReactions[targetIndex].userIds, userId],
+                };
               } else {
-                newReactions[existingReactionIndex] = { ...reaction, userIds: [...reaction.userIds, userId] };
+                newReactions.push({ emoji, userIds: [userId] });
               }
-            } else {
-              newReactions.push({ emoji, userIds: [userId] });
             }
-            
+
             return { ...m, reactions: newReactions };
           }
           return m;
@@ -179,5 +182,30 @@ export function useChannelDetails(channelId: string) {
     queryKey: ["chat", "details", channelId],
     queryFn: () => getChannelDetails(channelId),
     enabled: !!channelId,
+  });
+}
+
+export function useCreateChannel(teamId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (name: string) => chatApi.createChannel(teamId, name),
+    onSuccess: (newChannel) => {
+      // Append new channel to the cached channel list
+      queryClient.setQueryData(["chat", "channels", teamId], (old: any[]) => {
+        return old ? [...old, newChannel] : [newChannel];
+      });
+    },
+  });
+}
+
+export function useMarkMessagesRead(teamId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (channelId: string) => chatApi.markMessagesRead(teamId, channelId),
+    onSuccess: (data, channelId) => {
+      queryClient.invalidateQueries({ queryKey: ["chat", "messages", teamId, channelId] });
+    },
   });
 }

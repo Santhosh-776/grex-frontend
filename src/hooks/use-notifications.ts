@@ -1,10 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { getNotifications, markAllAsRead } from "@/services/mock/notifications";
+import { notificationsApi } from "@/services/api/notifications";
 
 export function useNotifications() {
   return useQuery({
     queryKey: ["notifications"],
-    queryFn: getNotifications,
+    queryFn: notificationsApi.getNotifications,
   });
 }
 
@@ -12,7 +12,7 @@ export function useMarkAllAsRead() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: markAllAsRead,
+    mutationFn: notificationsApi.markAllAsRead,
     onMutate: async () => {
       // Optimistic update
       await queryClient.cancelQueries({ queryKey: ["notifications"] });

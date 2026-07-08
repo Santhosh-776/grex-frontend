@@ -3,6 +3,8 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
 import { useAuth } from "@/hooks/use-auth";
+import { useQueryClient } from "@tanstack/react-query";
+import { mapNotificationFromBackend } from "@/services/api/notifications";
 
 interface SocketContextType {
   socket: Socket | null;
@@ -24,6 +26,7 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
   const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
   const { user } = useAuth();
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     if (!user) {
@@ -52,9 +55,20 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
       console.log("WebSocket disconnected from backend");
     });
 
+    socketSession.on("notification:new", (newNotification) => {
+      console.log("New notification received:", newNotification);
+      const mappedNotification = mapNotificationFromBackend(newNotification);
+      queryClient.setQueryData<any[]>(["notifications"], (old) => {
+        if (!old) return [mappedNotification];
+        if (old.some(n => n.id === mappedNotification.id)) return old;
+        return [mappedNotification, ...old];
+      });
+    });
+
     setSocket(socketSession);
 
     return () => {
+      socketSession.off("notification:new");
       socketSession.disconnect();
     };
   }, [user]);

@@ -1,10 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { fetchFiles, uploadFile, deleteFile, shareFile } from "@/services/mock/files";
+import { filesApi } from "@/services/api/files";
 
 export function useFiles(teamId: string) {
   return useQuery({
     queryKey: ["files", teamId],
-    queryFn: () => fetchFiles(teamId),
+    queryFn: () => filesApi.getFiles(teamId),
+    enabled: !!teamId,
   });
 }
 
@@ -12,9 +13,9 @@ export function useUploadFile() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: uploadFile,
+    mutationFn: ({ teamId, file }: { teamId: string; file: { name: string; type: string; size: number; url: string } }) =>
+      filesApi.uploadFile(teamId, file),
     onSuccess: (_, variables) => {
-      // Invalidate and refetch
       queryClient.invalidateQueries({ queryKey: ["files", variables.teamId] });
     },
   });
@@ -24,15 +25,20 @@ export function useDeleteFile(teamId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: deleteFile,
+    mutationFn: (fileId: string) => filesApi.deleteFile(teamId, fileId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["files", teamId] });
     },
   });
 }
 
-export function useShareFile() {
+export function useToggleKnowledgeBase(teamId: string) {
+  const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: shareFile,
+    mutationFn: (fileId: string) => filesApi.toggleKnowledgeBase(teamId, fileId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["files", teamId] });
+    },
   });
 }
